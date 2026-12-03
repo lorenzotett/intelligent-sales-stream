@@ -25,7 +25,7 @@ import { BlogStrip } from "@/components/cooverly/BlogParts";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("/", "Cooverly — Venture Building for New Businesses & Spin-offs",
-    "Venture development partner and venture builder for founders, companies and family holdings in Dubai, the Cayman Islands, Switzerland, Singapore, the US and Europe: validate, build and launch new businesses and spin-offs."),
+    "Venture development partner for founders and companies in Dubai, Switzerland, the US and Europe: we validate, build and launch new businesses and spin-offs."),
   component: Index,
 });
 

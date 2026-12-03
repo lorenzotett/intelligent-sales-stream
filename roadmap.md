@@ -20,3 +20,5 @@
 
 ## Open
 - None.
+
+- [ ] Italian and Spanish pages at /it and /es (own URLs, hreflang, sitemap) so Google can index them

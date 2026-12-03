@@ -18,7 +18,7 @@ export function DepthScene() {
   if (reduce) return null;
 
   return (
-    <motion.div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" style={{ opacity: fade }}>
+    <motion.div aria-hidden className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden" style={{ opacity: fade }}>
       <motion.div style={{ y: yBack }} className="absolute -left-32 -top-24 h-[30rem] w-[30rem] rounded-full">
         <div className="h-full w-full" style={{ background: glow(26) }} />
       </motion.div>

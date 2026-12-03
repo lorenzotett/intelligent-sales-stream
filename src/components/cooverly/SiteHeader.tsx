@@ -25,7 +25,6 @@ export function SiteHeader() {
       <div className="container-site flex h-16 items-center justify-between gap-4">
         <Link to="/" aria-label={t.nav.home} className="flex items-center gap-3">
           <Wordmark />
-          <span className="hidden text-[13px] font-medium text-muted-foreground 2xl:inline">{t.descriptor}</span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-5 whitespace-nowrap text-[15px] lg:flex xl:gap-7">{links()}</nav>
         <div className="hidden items-center gap-3 lg:flex">

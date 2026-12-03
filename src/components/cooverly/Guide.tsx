@@ -8,6 +8,15 @@ import { WHATSAPP_HREF, type SiteCopy } from "@/i18n/site";
 import { Mascot, type MascotPose } from "./Mascot";
 
 type TipKey = keyof SiteCopy["guide"]["tips"];
+type LinkKey = keyof SiteCopy["guide"]["links"];
+
+/** What Jerry suggests doing next, section by section. */
+const NEXT: Partial<Record<TipKey, LinkKey>> = {
+  who: "quiz", capabilities: "method", method: "method", investment: "contact", after: "contact",
+  faq: "whatsapp", closing: "contact", approach: "contact", methodPage: "contact", about: "contact",
+  contact: "whatsapp", blog: "whatsapp",
+};
+const IDLE_MS = 9000;
 
 const ROUTE_TIP: Record<string, TipKey> = {
   "/": "hero",
@@ -64,6 +73,12 @@ export function Guide() {
   const [hot, setHot] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [burst, setBurst] = useState(0);
+  const [quip, setQuip] = useState<string | null>(null);
+  const [pointing, setPointing] = useState(false);
+  const quips = useRef(0);
+  const activeAt = useRef(0);
+  const arrowX = useSpring(0, { stiffness: 170, damping: 20 });
+  const arrowY = useSpring(0, { stiffness: 170, damping: 20 });
   const root = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLButtonElement>(null);
   const dragged = useRef(false);
@@ -110,6 +125,7 @@ export function Guide() {
       lookY.set((dy / dist) * pull);
       turn.set(Math.max(-1, Math.min(1, dx / 320)) * 22);
       pointerAt.current = performance.now();
+      activeAt.current = pointerAt.current;
       const target = e.target instanceof Element ? e.target.closest("a, button") : null;
       setHot(!!target && !root.current?.contains(target));
     };
@@ -147,11 +163,21 @@ export function Guide() {
       frame = 0;
       const line = window.innerHeight * 0.55;
       let found: TipKey = fallback;
+      let section: HTMLElement | null = null;
       document.querySelectorAll<HTMLElement>("[data-guide]").forEach((el) => {
         const r = el.getBoundingClientRect();
-        if (r.top <= line && r.bottom >= line) found = el.dataset["guide"] as TipKey;
+        if (r.top <= line && r.bottom >= line) { found = el.dataset["guide"] as TipKey; section = el; }
       });
       setTip(found);
+      // A small arrow sits next to the heading of the part Jerry is talking about.
+      const heading = (section as HTMLElement | null)?.querySelector<HTMLElement>("h1, h2");
+      const hr = heading?.getBoundingClientRect();
+      if (hr && hr.top > 76 && hr.top < window.innerHeight - 140) {
+        arrowX.set(Math.max(1, hr.left - 26));
+        arrowY.set(hr.top + Math.min(hr.height, 56) / 2 - 8);
+        setPointing(true);
+      } else setPointing(false);
+      if (Math.abs(window.scrollY - last) > 4) activeAt.current = performance.now();
       // With no pointer around (a phone mid-scroll), the eyes follow the direction of travel.
       if (Math.abs(window.scrollY - last) > 4 && performance.now() - pointerAt.current > 1200) {
         lookX.set(-0.8);
@@ -159,7 +185,13 @@ export function Guide() {
       }
       last = window.scrollY;
     };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(measure); };
+    let settle = 0;
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+      // Sections keep easing into place after the scroll stops: measure once more when they have settled.
+      window.clearTimeout(settle);
+      settle = window.setTimeout(measure, 320);
+    };
     measure();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -167,8 +199,9 @@ export function Guide() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
+      window.clearTimeout(settle);
     };
-  }, [fallback, lookX, lookY]);
+  }, [fallback, lookX, lookY, arrowX, arrowY]);
 
   // A new section brings a new tip, which steps back after a few seconds.
   useEffect(() => {
@@ -178,7 +211,24 @@ export function Guide() {
     const ms = window.matchMedia("(min-width: 640px)").matches ? SHOW_MS : SHOW_MS_PHONE;
     const hide = window.setTimeout(() => setBubble(false), 500 + ms);
     return () => { window.clearTimeout(show); window.clearTimeout(hide); };
-  }, [tip, muted]);
+  }, [tip, muted, quip]);
+
+  // A playful line only lasts until the reader moves on to another part.
+  useEffect(() => { setQuip(null); }, [tip]);
+
+  // Left alone for a while, Jerry stretches, wiggles or looks around.
+  useEffect(() => {
+    if (reduce) return;
+    let n = 0;
+    const id = window.setInterval(() => {
+      if (performance.now() - activeAt.current < IDLE_MS || document.hidden) return;
+      n += 1;
+      if (n % 3 === 1) void hop.start({ rotate: [0, -14, 12, -8, 0], transition: { duration: 0.9, ease: "easeInOut" } });
+      else if (n % 3 === 2) void hop.start({ y: [0, -16, 0], scaleY: [1, 1.1, 0.9, 1], transition: { duration: 0.6, ease: "easeOut" } });
+      else { lookX.set(1); lookY.set(-0.4); window.setTimeout(() => { lookX.set(-1); lookY.set(0); }, 900); }
+    }, IDLE_MS);
+    return () => window.clearInterval(id);
+  }, [reduce, hop, lookX, lookY]);
 
   useEffect(() => { setMenu(false); }, [pathname]);
   useEffect(() => {
@@ -197,7 +247,18 @@ export function Guide() {
     try { window.sessionStorage.setItem(MUTE_KEY, next ? "1" : "0"); } catch { /* noop */ }
   };
 
-  const text = g.tips[tip] ?? g.tips[fallback];
+  const text = quip ?? g.tips[tip] ?? g.tips[fallback];
+  const nextKey = quip ? undefined : NEXT[tip];
+  const nextCls = "mt-2 inline-block py-1 text-[14px] font-semibold underline decoration-sky decoration-2 underline-offset-4";
+  const drop = () => {
+    setDragging(false);
+    celebrate();
+    if (!muted && g.pokes.length) {
+      setQuip(g.pokes[quips.current % g.pokes.length] ?? null);
+      quips.current += 1;
+    }
+    window.setTimeout(() => { dragged.current = false; }, 80);
+  };
   const pose: MascotPose = menu ? "wave" : dragging || hot ? "cheer" : POSE[tip] ?? "point";
   const press = () => {
     // A drag ends with a click too: that one must not open the menu.
@@ -208,6 +269,19 @@ export function Guide() {
   const linkCls = "flex min-h-11 items-center justify-between gap-3 rounded-xl px-3 py-2 text-[15px] font-medium transition-colors hover:bg-sky/20";
 
   return (
+    <>
+    {!reduce && (
+      <motion.span
+        aria-hidden
+        className="pointer-events-none fixed left-0 top-0 z-20 text-sky"
+        style={{ x: arrowX, y: arrowY }}
+        initial={false} animate={{ opacity: pointing ? 1 : 0, scale: pointing ? 1 : 0.4 }} transition={{ duration: 0.25 }}
+      >
+        <motion.svg viewBox="0 0 16 16" className="h-4 w-4 sm:h-5 sm:w-5" animate={{ x: [0, 4, 0] }} transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}>
+          <path d="M3 2.5 13 8 3 13.5 5.5 8Z" fill="currentColor" />
+        </motion.svg>
+      </motion.span>
+    )}
     <div
       ref={root}
       className={`pointer-events-none fixed right-3 z-30 flex flex-col items-end gap-2 transition-[bottom] duration-500 sm:right-5 ${lifted ? "bottom-48 sm:bottom-32 xl:bottom-5" : "bottom-3 sm:bottom-5"}`}
@@ -234,7 +308,7 @@ export function Guide() {
           </motion.div>
         ) : bubble && !muted ? (
           <motion.div
-            key={tip}
+            key={quip ?? tip}
             initial={{ opacity: 0, y: 10, scale: 0.9, rotateX: reduce ? 0 : -35 }} animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }} exit={{ opacity: 0, scale: 0.94 }}
             transition={{ type: "spring", stiffness: 240, damping: 20 }}
             style={{ transformPerspective: 600 }}
@@ -242,9 +316,10 @@ export function Guide() {
           >
             <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-sky-deep">{g.label}</p>
             <p className="mt-1 text-[15px] leading-snug">{text}</p>
-            {tip === "closing" && (
-              <Link to="/contact" className="mt-2 inline-flex items-center gap-1 text-[14px] font-semibold underline decoration-sky decoration-2 underline-offset-4">{g.links.contact}<ArrowRight className="h-3.5 w-3.5" /></Link>
-            )}
+            {nextKey === "quiz" && <a href="/#quiz" className={nextCls}>{g.links.quiz}<ArrowRight className="ml-1 inline h-3.5 w-3.5" /></a>}
+            {nextKey === "method" && <Link to="/method" className={nextCls}>{g.links.method}<ArrowRight className="ml-1 inline h-3.5 w-3.5" /></Link>}
+            {nextKey === "contact" && <Link to="/contact" className={nextCls}>{g.links.contact}<ArrowRight className="ml-1 inline h-3.5 w-3.5" /></Link>}
+            {nextKey === "whatsapp" && <a href={WHATSAPP_HREF} target="_blank" rel="noreferrer" className={nextCls}>{g.links.whatsapp}<ArrowRight className="ml-1 inline h-3.5 w-3.5" /></a>}
             <button type="button" onClick={() => setBubble(false)} aria-label={g.dismiss} className="absolute right-1 top-1 grid h-8 w-8 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"><X className="h-3.5 w-3.5" /></button>
           </motion.div>
         ) : null}
@@ -257,7 +332,7 @@ export function Guide() {
         dragTransition={{ bounceStiffness: 260, bounceDamping: 14 }}
         whileDrag={{ scale: 1.18 }}
         onDragStart={() => { dragged.current = true; setDragging(true); setMenu(false); }}
-        onDragEnd={() => { setDragging(false); celebrate(); window.setTimeout(() => { dragged.current = false; }, 80); }}
+        onDragEnd={drop}
       >
         <span aria-hidden className={`absolute -bottom-2 left-1/2 h-2.5 w-11 -translate-x-1/2 rounded-full bg-foreground/20 blur-[3px] ${reduce ? "" : "mascot-shadow"}`} />
         {!reduce && (
@@ -288,5 +363,6 @@ export function Guide() {
         </motion.button>
       </motion.div>
     </div>
+    </>
   );
 }
