@@ -22,14 +22,14 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
       <div className="container-site flex h-16 items-center justify-between gap-4">
-        <Link to="/" aria-label={t.nav.home} className="flex items-baseline gap-3">
+        <Link to="/" aria-label={t.nav.home} className="flex items-center gap-3">
           <Wordmark />
           <span className="hidden text-[13px] font-medium text-muted-foreground xl:inline">{t.descriptor}</span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-7 text-[15px] lg:flex">{links()}</nav>
         <div className="hidden items-center gap-3 lg:flex">
           <LangSwitch />
-          <Button asChild className="h-10 rounded-lg px-4 hover:bg-primary-hover">
+          <Button asChild className="h-10 rounded-full px-5 hover:bg-primary-hover">
             <Link to="/contact">{t.nav.cta}</Link>
           </Button>
         </div>

@@ -1,2 +1,4 @@
 - All site copy lives in src/i18n/site.ts (EN typed shape, IT/ES must match); pages read it via useLang() — keeps three languages in sync.
 - Project form has no backend: it validates (src/lib/project-form.ts, tested) and opens a prefilled mailto — never show a fake "sent" state.
+- Colour tokens navy/sky/accent-warm/danger-brand/sky-deep/warm-deep in src/styles.css are aliases of the logo palette; change colours there, not in components — one place re-skins every page.
+- The guide (components/cooverly/Guide.tsx, mounted in PageShell) picks its tip from the section's `data-guide` key, falling back to the route; a new section gets a `data-guide` key plus a `guide.tips` entry in all three languages.

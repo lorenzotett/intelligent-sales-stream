@@ -8,7 +8,7 @@ export function Tilt3D({ children, className, max = 10 }: { children: ReactNode;
   const rx = useSpring(useTransform(y, [0, 1], [max, -max]), { stiffness: 160, damping: 18 });
   const ry = useSpring(useTransform(x, [0, 1], [-max, max]), { stiffness: 160, damping: 18 });
   const shine = useTransform([x, y] as never, ([a, b]: number[]) =>
-    `radial-gradient(420px circle at ${a * 100}% ${b * 100}%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 60%)`);
+    `radial-gradient(420px circle at ${a * 100}% ${b * 100}%, color-mix(in oklab, var(--sky) 22%, transparent), transparent 60%)`);
   if (reduce) return <div className={className}>{children}</div>;
   const move = (e: PointerEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();

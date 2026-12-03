@@ -7,7 +7,7 @@ export function ScrollProgress() {
     <motion.div
       aria-hidden
       style={{ scaleX }}
-      className="progress-glow fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-[linear-gradient(90deg,var(--primary),var(--primary-hover))]"
+      className="progress-glow fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-sky"
     />
   );
 }

@@ -11,7 +11,7 @@ export function SiteFooter() {
       <span aria-hidden className="rule-tri block" />
       <div className="container-site grid gap-10 py-14 md:grid-cols-12">
         <div className="md:col-span-5">
-          <Wordmark inverted />
+          <Wordmark inverted className="h-12 sm:h-14" />
           <p className="mt-1 text-sm text-navy-muted">{t.descriptor}</p>
           <p className="mt-4 max-w-sm text-[15px] text-navy-muted">{t.footer.tagline}</p>
         </div>

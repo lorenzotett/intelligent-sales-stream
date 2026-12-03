@@ -13,6 +13,7 @@
 - Contact email → lorenzo.tttine@gmail.com everywhere (contact page, footer, project form, privacy, structured data).
 - Full brand palette back across all pages: royal blue, navy, sky, red and orange on numbers, labels, chips, phase cards, quiz letters/gauge/result, footer hairline, nav underline and the 3D shapes; sky-deep and warm-deep tokens keep small text readable.
 - Verified in the browser: colour classes present on every page, no horizontal overflow at 1280 and 360, contact rows fit on a phone, decorative shapes no longer cross the headline on mobile or desktop, no console errors, build OK.
+- New logo in header, footer and browser tab; whole site re-skinned to ink, white and mint; logo character added as a scroll guide on every page (tips per section, quick menu, peeks over cards); films shown in ink and mint.
 
 ## Open
-- [ ] Owner to supply the real logo without the old "AI Solutions · Spain & USA" line (text wordmark in use until then).
+- [ ] Owner to say whether the logo character has a name (shown as "Your guide" until then).

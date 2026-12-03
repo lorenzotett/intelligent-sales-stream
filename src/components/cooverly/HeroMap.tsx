@@ -5,9 +5,7 @@ export function HeroMap() {
   const { t } = useLang();
   const h = t.hero;
   return (
-    <figure className="relative rounded-xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] sm:p-7" aria-label={h.dossierLabel}>
-      <span aria-hidden className="absolute -right-2 -top-2 h-16 w-16 rounded-xl bg-accent-warm/15" />
-      <span aria-hidden className="absolute -bottom-2 -left-2 h-10 w-10 rounded-lg bg-danger-brand/12" />
+    <figure className="relative rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] sm:p-7" aria-label={h.dossierLabel}>
       <div className="relative flex items-center justify-between gap-3 border-b border-border pb-4">
         <p className="font-display text-base font-bold">{h.dossierTitle}</p>
         <span className="shrink-0 rounded-md border border-border px-2 py-1 text-[13px] font-medium text-muted-foreground">{h.dossierLabel}</span>

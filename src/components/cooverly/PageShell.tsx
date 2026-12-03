@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { ScrollProgress } from "./ScrollProgress";
+import { Guide } from "./Guide";
 import { useLang } from "@/i18n/LanguageContext";
 
 export function PageShell({ children }: { children: ReactNode }) {
@@ -13,6 +14,7 @@ export function PageShell({ children }: { children: ReactNode }) {
       <SiteHeader />
       <main id="main" key={lang} className="page-enter flex-1">{children}</main>
       <SiteFooter />
+      <Guide />
     </div>
   );
 }
@@ -29,7 +31,7 @@ const LIGHT_TONES: Record<Tone, string> = {
 const DARK_TONES: Record<Tone, string> = {
   royal: "text-navy-muted",
   sky: "text-sky",
-  red: "text-danger-brand",
+  red: "text-sky",
   warm: "text-accent-warm",
 };
 

@@ -12,6 +12,7 @@ import { DepthScene } from "@/components/cooverly/DepthScene";
 import { DepthBand } from "@/components/cooverly/DepthBand";
 import { ReadinessQuiz } from "@/components/cooverly/ReadinessQuiz";
 import { Parallax } from "@/components/cooverly/Parallax";
+import { MascotPeek } from "@/components/cooverly/Mascot";
 import { ScrollVideo } from "@/components/cooverly/ScrollVideo";
 import filmBuild from "@/assets/brand-motion-build.mp4.asset.json";
 import filmRise from "@/assets/brand-motion-rise.mp4.asset.json";
@@ -36,19 +37,18 @@ function Index() {
   return (
     <PageShell>
       {/* Hero */}
-      <section ref={heroRef} className="container-site relative isolate py-14 sm:py-20 lg:py-24">
+      <section ref={heroRef} data-guide="hero" className="container-site relative isolate py-14 sm:py-20 lg:py-24">
         <DepthScene />
-        <span aria-hidden className="rule-tri absolute inset-x-0 top-0" />
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <motion.div className="lg:col-span-7" style={{ y: reduce ? 0 : heroY, opacity: reduce ? 1 : heroOpacity }}>
             <Eyebrow>{t.hero.eyebrow}</Eyebrow>
             <h1 className="h1-fluid mt-5 font-extrabold">{t.hero.h1a}<br />{t.hero.h1b}</h1>
             <p className="mt-6 max-w-[62ch] text-lg text-muted-foreground">{t.hero.sub}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild className="h-12 rounded-lg px-6 text-base hover:bg-primary-hover">
+              <Button asChild className="h-12 rounded-full px-7 text-base hover:bg-primary-hover">
                 <Link to="/contact">{t.hero.cta} <ArrowRight className="h-4 w-4" /></Link>
               </Button>
-              <Button asChild variant="outline" className="h-12 rounded-lg px-6 text-base">
+              <Button asChild variant="outline" className="h-12 rounded-full px-7 text-base">
                 <Link to="/approach">{t.hero.cta2}</Link>
               </Button>
             </div>
@@ -63,7 +63,7 @@ function Index() {
               transformPerspective: 1200,
             }}
           >
-            <Tilt3D className="float3d" max={12}><HeroMap /></Tilt3D>
+            <Tilt3D className="float3d" max={12}><div className="relative"><MascotPeek className="absolute bottom-full right-6" /><HeroMap /></div></Tilt3D>
           </motion.div>
         </div>
         <div className="mt-14 border-t border-border pt-6 sm:mt-20">
@@ -79,7 +79,7 @@ function Index() {
       <ScrollVideo src={filmBuild.url} kicker={t.films.a.k} title={t.films.a.t} />
 
       {/* When */}
-      <section id="who" className="border-y border-border bg-card">
+      <section id="who" data-guide="who" className="border-y border-border bg-card">
         <div className="container-site grid gap-10 py-16 sm:py-20 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Eyebrow tone="warm">{t.when.eyebrow}</Eyebrow>
@@ -104,7 +104,7 @@ function Index() {
       </section>
 
       {/* Capabilities */}
-      <section id="capabilities" className="container-site scroll-mt-20 py-16 sm:py-24">
+      <section id="capabilities" data-guide="capabilities" className="container-site scroll-mt-20 py-16 sm:py-24">
         <span id="services" className="block scroll-mt-20" />
         <Eyebrow tone="sky">{t.caps.eyebrow}</Eyebrow>
         <Reveal><h2 className="h2-fluid mt-4 max-w-3xl font-bold">{t.caps.title}</h2></Reveal>
@@ -135,21 +135,21 @@ function Index() {
       </section>
 
       {/* Quick check */}
-      <section id="quiz" className="container-site scroll-mt-20 py-16 sm:py-24">
+      <section id="quiz" data-guide="quiz" className="container-site scroll-mt-20 py-16 sm:py-24">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Eyebrow tone="red">{t.quiz.eyebrow}</Eyebrow>
             <Reveal depth={0.5}><h2 className="h2-fluid mt-4 font-bold">{t.quiz.title}</h2></Reveal>
             <p className="mt-5 max-w-[56ch] text-muted-foreground">{t.quiz.sub}</p>
           </div>
-          <Reveal className="lg:col-span-7" depth={0.4}><ReadinessQuiz /></Reveal>
+          <Reveal className="lg:col-span-7" depth={0.4}><div className="relative"><MascotPeek pose="point" flip className="absolute bottom-full left-6" /><ReadinessQuiz /></div></Reveal>
         </div>
       </section>
 
       <ScrollVideo src={filmRise.url} dark kicker={t.films.b.k} title={t.films.b.t} />
 
       {/* Method */}
-      <section id="method" className="relative isolate overflow-hidden bg-navy text-navy-foreground">
+      <section id="method" data-guide="method" className="relative isolate overflow-hidden bg-navy text-navy-foreground">
         <DepthBand />
         <div className="container-site py-16 sm:py-24">
           <Eyebrow inverted tone="warm">{t.method.eyebrow}</Eyebrow>
@@ -185,7 +185,7 @@ function Index() {
       </section>
 
       {/* Deliverable */}
-      <section id="investment" className="container-site grid gap-10 py-16 sm:py-24 lg:grid-cols-12">
+      <section id="investment" data-guide="investment" className="container-site grid gap-10 py-16 sm:py-24 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Parallax speed={22}>
             <Eyebrow>{t.deliver.eyebrow}</Eyebrow>
@@ -214,7 +214,7 @@ function Index() {
 
 
       {/* After launch */}
-      <section className="border-y border-border bg-card">
+      <section data-guide="after" className="border-y border-border bg-card">
         <div className="container-site py-16 sm:py-24">
           <div className="grid gap-8 lg:grid-cols-12">
             <Parallax speed={26} className="lg:col-span-5"><Eyebrow tone="sky">{t.after.eyebrow}</Eyebrow><h2 className="h2-fluid mt-4 font-bold">{t.after.title}</h2></Parallax>
@@ -234,7 +234,7 @@ function Index() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="container-site grid gap-10 py-16 sm:py-24 lg:grid-cols-12">
+      <section id="faq" data-guide="faq" className="container-site grid gap-10 py-16 sm:py-24 lg:grid-cols-12">
         <Reveal className="lg:col-span-4"><Eyebrow tone="red">{t.faq.eyebrow}</Eyebrow><h2 className="h2-fluid mt-4 font-bold">{t.faq.title}</h2></Reveal>
         <Accordion type="single" collapsible className="lg:col-span-7 lg:col-start-6">
           {t.faq.items.map((f, i) => (
@@ -247,17 +247,16 @@ function Index() {
       </section>
 
       {/* Closing */}
-      <section className="container-site pb-20">
-        <Reveal><div className="relative isolate overflow-hidden rounded-2xl bg-navy px-6 py-14 text-navy-foreground sm:px-12 sm:py-16">
+      <section data-guide="closing" className="container-site relative pb-20 pt-10">
+        <Reveal><div className="relative"><MascotPeek pose="cheer" className="absolute bottom-full right-8 sm:right-16" /><div className="relative isolate overflow-hidden rounded-3xl bg-navy px-6 py-14 text-navy-foreground sm:px-12 sm:py-16">
           <DepthBand />
-          <span aria-hidden className="absolute -bottom-10 -right-10 h-40 w-40 rounded-full border-[18px] border-accent-warm/40" />
-          <span aria-hidden className="absolute -top-12 left-[22%] h-28 w-28 rounded-full border-[10px] border-sky/25" />
+          <span aria-hidden className="absolute -bottom-12 -right-12 h-44 w-44 rounded-full border-[20px] border-sky/40" />
           <h2 className="h2-fluid relative max-w-2xl font-bold">{t.closing.title}</h2>
           <p className="relative mt-5 max-w-[60ch] text-navy-muted">{t.closing.text}</p>
-          <Button asChild className="relative mt-8 h-12 rounded-lg px-6 text-base hover:bg-primary-hover">
+          <Button asChild className="relative mt-8 h-12 rounded-full bg-sky px-7 text-base font-semibold text-foreground hover:bg-sky/85">
             <Link to="/contact">{t.closing.cta} <ArrowRight className="h-4 w-4" /></Link>
           </Button>
-        </div></Reveal>
+        </div></div></Reveal>
       </section>
     </PageShell>
   );

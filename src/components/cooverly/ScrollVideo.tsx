@@ -28,18 +28,20 @@ export function ScrollVideo({ src, dark = false, kicker, title }: { src: string;
   }, []);
 
   return (
-    <div ref={ref} className={`relative h-[70vh] min-h-[380px] sm:h-[95vh] ${dark ? "bg-navy" : "bg-background"}`}>
+    <div ref={ref} data-guide="film" className={`relative h-[70vh] min-h-[380px] sm:h-[95vh] ${dark ? "bg-navy" : "bg-background"}`}>
       <motion.div style={{ clipPath }} className="sticky top-0 h-full overflow-hidden">
         <motion.video
           ref={vid} src={src} aria-hidden muted loop playsInline preload="metadata"
           style={{ scale, y }}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover grayscale contrast-[1.08]"
         />
+        {/* Duotone: the footage is shown in the two logo colours, ink and mint. */}
+        <div aria-hidden className="absolute inset-0 bg-sky mix-blend-multiply" />
         <motion.div style={{ opacity: shade }} className="absolute inset-0 bg-navy" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent" />
         {title && (
           <motion.div style={{ y: textY, opacity: textO }} className="container-site absolute inset-x-0 bottom-0 pb-12 sm:pb-20">
-            {kicker && <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-accent-warm">{kicker}</p>}
+            {kicker && <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-navy-foreground">{kicker}</p>}
             <p className="mt-3 max-w-3xl font-display text-3xl font-extrabold leading-[1.08] text-navy-foreground sm:text-5xl lg:text-6xl">{title}</p>
           </motion.div>
         )}
