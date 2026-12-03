@@ -13,7 +13,7 @@ export function PageShell({ children }: { children: ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-2">Skip to content</a>
       <ScrollProgress />
       <SiteHeader />
-      <main id="main" key={lang} className="page-enter flex-1">{children}</main>
+      <main id="main" key={lang} className="page-enter flex-1 overflow-x-clip">{children}</main>
       <SiteFooter />
       <PointerLight />
       <Guide />

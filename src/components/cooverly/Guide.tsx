@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { COOKIE_KEY } from "./CookieBanner";
 import { Link, useLocation } from "@tanstack/react-router";
 import { AnimatePresence, motion, useAnimationControls, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from "framer-motion";
 import { ArrowRight, X } from "lucide-react";
@@ -19,7 +20,6 @@ const ROUTE_TIP: Record<string, TipKey> = {
 };
 const POSE: Partial<Record<TipKey, MascotPose>> = { hero: "wave", closing: "cheer", film: "idle", quiz: "cheer" };
 const MUTE_KEY = "cooverly-guide-muted";
-const COOKIE_KEY = "cooverly-cookie-consent";
 const SHOW_MS = 9000;
 const SHOW_MS_PHONE = 5000;
 

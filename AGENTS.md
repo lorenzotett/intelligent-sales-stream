@@ -4,3 +4,4 @@
 - The guide (components/cooverly/Guide.tsx, mounted in PageShell) picks its tip from the section's `data-guide` key, falling back to the route; a new section gets a `data-guide` key plus a `guide.tips` entry in all three languages.
 - Blog articles and blog UI copy live in src/i18n/blog.ts (EN/IT/ES arrays index-aligned with POSTS); head/JSON-LD use the EN text, the sitemap and llms.txt list each post — a new article is added in all three arrays plus llms.txt. Keep the set small: a growing blog must move to a database.
 - Every blog page ends with BlogCta (WhatsApp + LinkedIn via LINKEDIN_URL in site.ts) — the blog exists to route readers to Lorenzo.
+- The cookie-consent storage key is `COOKIE_KEY` in components/cooverly/CookieBanner.tsx (Guide reads it too); bump its version suffix to ask every visitor again — one key keeps banner and guide in step.

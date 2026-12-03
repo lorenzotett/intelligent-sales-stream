@@ -207,7 +207,7 @@
 a, button { transition: color .2s, background-color .2s, transform .2s, box-shadow .2s; }
 button:active, a:active { transform: scale(.98); }
 @keyframes pageEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.page-enter { animation: pageEnter .45s cubic-bezier(.22,1,.36,1) both; }
+.page-enter { animation: pageEnter .28s cubic-bezier(.22,1,.36,1) both; }
 
 /* Depth + readability helpers */
 .progress-glow { box-shadow: 0 0 14px color-mix(in oklab, var(--sky) 60%, transparent); }

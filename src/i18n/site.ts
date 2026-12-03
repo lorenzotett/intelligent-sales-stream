@@ -71,7 +71,7 @@ const en = {
     eyebrow: "New businesses & corporate spin-offs",
     h1a: "Your next business.",
     h1b: "Built with you.",
-    sub: "We work with entrepreneurs and established companies to validate new opportunities, shape the business model, develop the product and bring it to market—with ongoing support after launch.",
+    sub: "We help entrepreneurs and companies validate, build and launch new businesses—and stay on after launch.",
     cta: "Tell us about your project",
     cta2: "Explore our approach",
     micro: "A first conversation about your idea, priorities and next steps.",
@@ -89,7 +89,7 @@ const en = {
   when: {
     eyebrow: 'When it fits',
     title: "A new opportunity deserves a clear path.",
-    intro: "You may have an idea, an existing business to build on, or an opportunity that needs a dedicated team. We help define what to test, what to build and how to move forward.",
+    intro: "An idea, an existing business or a spin-off: we define what to test, what to build and how to move forward.",
     items: [
       { t: "A new venture", d: "Develop a new business alongside your existing activities." },
       { t: "A new revenue stream", d: "Turn your expertise, customers or distribution into a new offer." },
@@ -126,7 +126,7 @@ const en = {
   deliver: {
     eyebrow: "What you receive",
     title: "Clarity you can work with.",
-    sub: "Every engagement produces working documents your team can use. Below is the structure of a typical project brief.",
+    sub: "Working documents your team can use. This is a typical project brief.",
     label: "Illustrative example — not a client document",
     docTitle: "Project brief · Draft v0.3",
     rows: [
@@ -141,13 +141,13 @@ const en = {
   after: {
     eyebrow: 'After launch',
     title: "The work continues after launch.",
-    text: "Launching is one milestone. The next decisions come from customers, usage and commercial results. We can stay involved to coordinate product priorities, test the offer and help your team move forward.",
+    text: "Launch is one milestone. We can stay involved to set priorities, test the offer and help your team move forward.",
     items: [
       { t: "Weekly priorities", d: "Align on work, decisions and blockers." },
       { t: "Monthly reviews", d: "Review progress, budget and the metrics that matter." },
       { t: "Quarterly planning", d: "Decide what to improve, expand, simplify or stop." },
     ],
-    note: "The scope, team capacity and project budget are agreed before each engagement. Every proposal defines our role, the work included and any separately funded delivery.",
+    note: "Scope, team and budget are agreed in a proposal before each engagement.",
   },
   faq: {
     eyebrow: 'FAQ',
@@ -591,7 +591,7 @@ const it: SiteCopy = {
     eyebrow: "Nuovi business e spin-off aziendali",
     h1a: "Diamo forma al tuo",
     h1b: "prossimo business.",
-    sub: "Affianchiamo imprenditori e aziende nella creazione di nuove attività e spin-off: dalla validazione dell’idea al modello di business, dal prodotto al lancio, con supporto continuativo nelle fasi successive.",
+    sub: "Aiutiamo imprenditori e aziende a validare, costruire e lanciare nuove attività, e restiamo anche dopo il lancio.",
     cta: "Parliamo del tuo progetto",
     cta2: "Scopri come lavoriamo",
     micro: "Una prima conversazione su idea, priorità e prossimi passi.",
@@ -609,7 +609,7 @@ const it: SiteCopy = {
   when: {
     eyebrow: 'Quando ha senso',
     title: "Una nuova opportunità merita un percorso chiaro.",
-    intro: "Puoi avere un’idea, un’attività esistente da cui partire o un’opportunità che richiede una squadra dedicata. Ti aiutiamo a definire cosa verificare, cosa costruire e come andare avanti.",
+    intro: "Un’idea, un’attività esistente o uno spin-off: definiamo cosa verificare, cosa costruire e come andare avanti.",
     items: [
       { t: "Una nuova attività", d: "Sviluppare un nuovo business accanto a quello che già fai." },
       { t: "Una nuova fonte di ricavi", d: "Trasformare competenze, clienti o distribuzione in una nuova offerta." },
@@ -646,7 +646,7 @@ const it: SiteCopy = {
   deliver: {
     eyebrow: "Cosa ricevi",
     title: "Chiarezza su cui lavorare.",
-    sub: "Ogni incarico produce documenti operativi che il tuo team può usare. Ecco la struttura di un tipico brief di progetto.",
+    sub: "Documenti operativi che il tuo team può usare. Ecco un tipico brief di progetto.",
     label: "Esempio illustrativo — non è un documento di un cliente",
     docTitle: "Brief di progetto · Bozza v0.3",
     rows: [
@@ -661,13 +661,13 @@ const it: SiteCopy = {
   after: {
     eyebrow: 'Dopo il lancio',
     title: "Il lavoro continua dopo il lancio.",
-    text: "Il lancio è una tappa. Le decisioni successive arrivano da clienti, utilizzo e risultati commerciali. Possiamo restare al tuo fianco per coordinare le priorità di prodotto, verificare l’offerta e aiutare il tuo team ad andare avanti.",
+    text: "Il lancio è una tappa. Possiamo restare al tuo fianco per definire le priorità, verificare l’offerta e aiutare il tuo team ad andare avanti.",
     items: [
       { t: "Priorità settimanali", d: "Allineamento su lavoro, decisioni e ostacoli." },
       { t: "Revisioni mensili", d: "Avanzamento, budget e metriche che contano." },
       { t: "Pianificazione trimestrale", d: "Decidere cosa migliorare, ampliare, semplificare o fermare." },
     ],
-    note: "Perimetro, capacità del team e budget di progetto sono concordati prima di ogni incarico. Ogni proposta definisce il nostro ruolo, il lavoro incluso e le eventuali attività finanziate separatamente.",
+    note: "Perimetro, team e budget sono concordati in una proposta prima di ogni incarico.",
   },
   faq: {
     eyebrow: 'Domande frequenti',
@@ -1109,7 +1109,7 @@ const es: SiteCopy = {
     eyebrow: "Nuevos negocios y spin-offs corporativos",
     h1a: "Damos forma a tu",
     h1b: "próximo negocio.",
-    sub: "Acompañamos a emprendedores y empresas en la creación de nuevos negocios y spin-offs: desde la validación de la idea y el modelo de negocio hasta el desarrollo del producto, el lanzamiento y las siguientes etapas.",
+    sub: "Ayudamos a emprendedores y empresas a validar, construir y lanzar nuevos negocios, y seguimos después del lanzamiento.",
     cta: "Cuéntanos tu proyecto",
     cta2: "Descubre cómo trabajamos",
     micro: "Una primera conversación sobre tu idea, prioridades y próximos pasos.",
@@ -1127,7 +1127,7 @@ const es: SiteCopy = {
   when: {
     eyebrow: 'Cuándo encaja',
     title: "Una nueva oportunidad merece un camino claro.",
-    intro: "Puedes tener una idea, un negocio existente sobre el que construir o una oportunidad que necesita un equipo dedicado. Te ayudamos a definir qué validar, qué construir y cómo avanzar.",
+    intro: "Una idea, un negocio existente o un spin-off: definimos qué validar, qué construir y cómo avanzar.",
     items: [
       { t: "Un nuevo negocio", d: "Desarrollar una nueva actividad junto a la que ya tienes." },
       { t: "Una nueva línea de ingresos", d: "Convertir tu experiencia, clientes o distribución en una nueva oferta." },
@@ -1164,7 +1164,7 @@ const es: SiteCopy = {
   deliver: {
     eyebrow: "Qué recibes",
     title: "Claridad con la que trabajar.",
-    sub: "Cada encargo produce documentos de trabajo que tu equipo puede usar. Esta es la estructura de un brief de proyecto típico.",
+    sub: "Documentos de trabajo que tu equipo puede usar. Este es un brief de proyecto típico.",
     label: "Ejemplo ilustrativo — no es un documento de cliente",
     docTitle: "Brief de proyecto · Borrador v0.3",
     rows: [
@@ -1179,13 +1179,13 @@ const es: SiteCopy = {
   after: {
     eyebrow: 'Tras el lanzamiento',
     title: "El trabajo continúa después del lanzamiento.",
-    text: "Lanzar es un hito. Las siguientes decisiones llegan de los clientes, el uso y los resultados comerciales. Podemos seguir implicados para coordinar las prioridades de producto, probar la oferta y ayudar a tu equipo a avanzar.",
+    text: "Lanzar es un hito. Podemos seguir implicados para fijar prioridades, probar la oferta y ayudar a tu equipo a avanzar.",
     items: [
       { t: "Prioridades semanales", d: "Alinear trabajo, decisiones y bloqueos." },
       { t: "Revisiones mensuales", d: "Avance, presupuesto y las métricas que importan." },
       { t: "Planificación trimestral", d: "Decidir qué mejorar, ampliar, simplificar o detener." },
     ],
-    note: "El alcance, la capacidad del equipo y el presupuesto del proyecto se acuerdan antes de cada encargo. Cada propuesta define nuestro papel, el trabajo incluido y la ejecución financiada por separado.",
+    note: "El alcance, el equipo y el presupuesto se acuerdan en una propuesta antes de cada encargo.",
   },
   faq: {
     eyebrow: 'Preguntas frecuentes',

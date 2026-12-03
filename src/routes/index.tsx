@@ -14,6 +14,8 @@ import { ReadinessQuiz } from "@/components/cooverly/ReadinessQuiz";
 import { Parallax } from "@/components/cooverly/Parallax";
 import { MascotPeek } from "@/components/cooverly/Mascot";
 import { ScrollVideo } from "@/components/cooverly/ScrollVideo";
+import { ScrollMarquee } from "@/components/cooverly/ScrollMarquee";
+import { ScrollLine } from "@/components/cooverly/ScrollLine";
 import filmBuild from "@/assets/brand-motion-build.mp4.asset.json";
 import filmRise from "@/assets/brand-motion-rise.mp4.asset.json";
 import { darkAccents, lightAccents, pick } from "@/components/cooverly/accents";
@@ -35,13 +37,14 @@ function Index() {
   const heroY = useTransform(heroP, [0, 1], [0, -70]);
   const heroOpacity = useTransform(heroP, [0, 1], [1, 0.15]);
   const heroTilt = useTransform(heroP, [0, 1], [0, 14]);
+  const heroScale = useTransform(heroP, [0, 1], [1, 0.93]);
   return (
     <PageShell>
       {/* Hero */}
       <section ref={heroRef} data-guide="hero" className="container-site relative isolate py-14 sm:py-20 lg:py-24">
         <DepthScene />
         <div className="grid items-center gap-12 lg:grid-cols-12">
-          <motion.div className="lg:col-span-7" style={{ y: reduce ? 0 : heroY, opacity: reduce ? 1 : heroOpacity }}>
+          <motion.div className="lg:col-span-7" style={{ y: reduce ? 0 : heroY, opacity: reduce ? 1 : heroOpacity, scale: reduce ? 1 : heroScale, transformOrigin: "left center" }}>
             <Eyebrow>{t.hero.eyebrow}</Eyebrow>
             <h1 className="h1-fluid mt-5 font-extrabold">{t.hero.h1a}<br />{t.hero.h1b}</h1>
             <p className="mt-6 max-w-[62ch] text-lg text-muted-foreground">{t.hero.sub}</p>
@@ -85,6 +88,7 @@ function Index() {
           <div className="lg:col-span-5">
             <Eyebrow tone="warm">{t.when.eyebrow}</Eyebrow>
             <h2 className="h2-fluid mt-4 font-bold">{t.when.title}</h2>
+            <ScrollLine className="mt-6 max-w-40 text-foreground" />
             <p className="mt-5 max-w-[60ch] text-muted-foreground">{t.when.intro}</p>
             <p className="mt-5 text-[15px] text-muted-foreground">{t.when.note}</p>
           </div>
@@ -113,7 +117,7 @@ function Index() {
           {t.caps.rows.map((r, i) => {
             const ac = pick(lightAccents, i);
             return (
-              <Reveal key={r.t} delay={(i % 3) * 0.07} className="h-full">
+              <Reveal key={r.t} delay={(i % 3) * 0.05} className="h-full" from={i % 3 === 0 ? "left" : i % 3 === 2 ? "right" : undefined}>
                 <Tilt3D className="h-full" max={7}>
                   <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition-shadow hover:shadow-lg sm:p-7">
                     <span aria-hidden className={`absolute inset-x-0 top-0 h-1 ${ac.bar}`} />
@@ -135,6 +139,8 @@ function Index() {
         <p className="mt-6 text-[15px] text-muted-foreground">{t.caps.footnote}</p>
       </section>
 
+      <ScrollMarquee words={t.hero.stages.map((s) => s.k)} />
+
       {/* Quick check */}
       <section id="quiz" data-guide="quiz" className="container-site scroll-mt-20 py-16 sm:py-24">
         <div className="grid gap-10 lg:grid-cols-12">
@@ -155,22 +161,18 @@ function Index() {
         <div className="container-site py-16 sm:py-24">
           <Eyebrow inverted tone="warm">{t.method.eyebrow}</Eyebrow>
           <Reveal><h2 className="h2-fluid mt-4 max-w-3xl font-bold">{t.method.title}</h2></Reveal>
-          <ol className="mt-12 grid gap-6 lg:grid-cols-3">
+          <ScrollLine className="mt-10 text-navy-foreground" />
+          <ol className="mt-8 grid gap-6 lg:grid-cols-3">
             {t.method.phases.map((p, i) => (
-              <Reveal key={p.t} delay={i * 0.06}>
+              <Reveal key={p.t} delay={i * 0.06} from={i === 0 ? "left" : i === 2 ? "right" : undefined}>
                 <Tilt3D className="h-full"><li className="relative flex h-full flex-col overflow-hidden rounded-xl border border-navy-foreground/15 p-6">
                   <span aria-hidden className={`absolute inset-x-0 top-0 h-0.5 ${pick(darkAccents, i).bar}`} />
                   <p className={`font-display text-sm font-bold ${pick(darkAccents, i).text}`}>{p.n}</p>
                   <h3 className="mt-2 text-2xl font-bold">{p.t}</h3>
                   <p className="mt-3 text-navy-muted">{p.q}</p>
-                  <ul className="mt-5 space-y-2 text-[15px]">
-                    {p.a.map((a) => <li key={a} className="flex gap-2"><span aria-hidden className={`mt-2.5 h-1 w-3 shrink-0 ${pick(darkAccents, i).dot}`} />{a}</li>)}
-                  </ul>
                   <div className="mt-auto pt-6">
                     <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-navy-muted">{t.method.outLabel}</p>
                     <p className="mt-1 text-[15px]">{p.o}</p>
-                    <p className="mt-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-navy-muted">{t.method.nextLabel}</p>
-                    <p className="mt-1 text-[15px] font-semibold">{p.next}</p>
                   </div>
                 </li></Tilt3D>
               </Reveal>

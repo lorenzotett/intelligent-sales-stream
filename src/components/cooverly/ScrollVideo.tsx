@@ -24,16 +24,23 @@ export function ScrollVideo({ src, dark = false, kicker, title }: { src: string;
     if (!v) return;
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.15 });
     io.observe(v);
-    return () => io.disconnect();
+    // The film is fetched only when it is about to enter the screen.
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      v.preload = "auto";
+      near.disconnect();
+    }, { rootMargin: "900px 0px" });
+    near.observe(v);
+    return () => { io.disconnect(); near.disconnect(); };
   }, []);
 
   return (
     <div ref={ref} data-guide="film" className={`relative h-[70vh] min-h-[380px] sm:h-[95vh] ${dark ? "bg-navy" : "bg-background"}`}>
       <motion.div style={{ clipPath }} className="sticky top-0 h-full overflow-hidden">
         <motion.video
-          ref={vid} src={src} aria-hidden muted loop playsInline preload="metadata"
+          ref={vid} src={src} aria-hidden muted loop playsInline preload="none"
           style={{ scale, y }}
-          className="absolute inset-0 h-full w-full object-cover grayscale contrast-[1.08]"
+          className="absolute inset-0 h-full w-full object-cover will-change-transform grayscale contrast-[1.08]"
         />
         {/* Duotone: the footage is shown in the two logo colours, ink and mint. */}
         <div aria-hidden className="absolute inset-0 bg-sky mix-blend-multiply" />

@@ -3,12 +3,19 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/i18n/LanguageContext";
 
-const KEY = "cooverly-cookie-consent";
+/** Bump the version suffix to ask every visitor again. */
+export const COOKIE_KEY = "cooverly-cookie-consent-v2";
+const KEY = COOKIE_KEY;
 
 export function CookieBanner() {
   const { t } = useLang();
   const [show, setShow] = useState(false);
-  useEffect(() => { if (!window.localStorage.getItem(KEY)) setShow(true); }, []);
+  useEffect(() => {
+    try {
+      window.localStorage.removeItem("cooverly-cookie-consent");
+      if (!window.localStorage.getItem(KEY)) setShow(true);
+    } catch { setShow(true); }
+  }, []);
   function set(v: "accepted" | "rejected") {
     try { window.localStorage.setItem(KEY, v); } catch { /* noop */ }
     setShow(false);
