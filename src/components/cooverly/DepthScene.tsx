@@ -1,21 +1,28 @@
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useLiteMotion } from "@/hooks/use-lite-motion";
 
 const glow = (strength: number) =>
   `radial-gradient(circle at center, color-mix(in oklab, var(--sky) ${strength}%, transparent), transparent 70%)`;
 
-/**
- * Quiet depth behind the hero: two mint lights, a dot field and a perspective
- * floor, each moving at its own scroll speed. Fades out before the next section.
- */
 export function DepthScene() {
-  const reduce = useReducedMotion();
+  const lite = useLiteMotion();
+  if (lite) {
+    return (
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden">
+        <div className="absolute -left-32 -top-24 h-[30rem] w-[30rem] rounded-full" style={{ background: glow(22) }} />
+        <div className="grid3d absolute inset-x-0 bottom-0 h-1/2" />
+      </div>
+    );
+  }
+  return <DesktopDepthScene />;
+}
+
+function DesktopDepthScene() {
   const { scrollY } = useScroll();
   const fade = useTransform(scrollY, [0, 600, 1100], [1, 0.45, 0]);
   const yBack = useTransform(scrollY, [0, 900], [0, -140]);
   const yMid = useTransform(scrollY, [0, 900], [0, -260]);
   const yGrid = useTransform(scrollY, [0, 900], [0, -70]);
-
-  if (reduce) return null;
 
   return (
     <motion.div aria-hidden className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden" style={{ opacity: fade }}>

@@ -1,29 +1,23 @@
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, type ReactNode } from "react";
+import { useLiteMotion } from "@/hooks/use-lite-motion";
 
-/**
- * Moves its content at its own speed while you scroll, so blocks read as layers
- * at different distances instead of one flat sheet.
- */
-export function Parallax({
-  children,
-  className,
-  speed = 40,
-}: {
+type ParallaxProps = {
   children: ReactNode;
   className?: string;
   /** Pixels of drift across the full scroll pass. Positive = lags behind. */
   speed?: number;
-}) {
-  const reduce = useReducedMotion();
+};
+
+export function Parallax(props: ParallaxProps) {
+  const lite = useLiteMotion();
+  if (lite) return <div className={props.className}>{props.children}</div>;
+  return <DesktopParallax {...props} />;
+}
+
+function DesktopParallax({ children, className, speed = 40 }: ParallaxProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [speed, -speed]);
-
-  if (reduce) return <div className={className}>{children}</div>;
-  return (
-    <motion.div ref={ref} className={className} style={{ y }}>
-      {children}
-    </motion.div>
-  );
+  return <motion.div ref={ref} className={`relative ${className ?? ""}`} style={{ y }}>{children}</motion.div>;
 }

@@ -21,7 +21,7 @@ export function SiteHeader() {
     <Link key="q" to="/" hash="quiz" onClick={onClick} className="nav-link">{t.nav.quiz}</Link>,
   ];
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="container-site flex h-16 items-center justify-between gap-4">
         <Link to="/" aria-label={t.nav.home} className="flex items-center gap-3">
           <Wordmark />

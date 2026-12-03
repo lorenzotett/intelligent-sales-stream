@@ -130,7 +130,7 @@
 
 @layer base {
   * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  html { position: relative; scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -188,6 +188,9 @@
 @keyframes spin3d { from { transform: rotateX(-24deg) rotateY(0deg); } to { transform: rotateX(-24deg) rotateY(360deg); } }
 @keyframes ringspin { from { transform: rotateX(68deg) rotateZ(0deg); } to { transform: rotateX(68deg) rotateZ(360deg); } }
 @keyframes float3d { 0%,100% { transform: translateY(0) translateZ(0); } 50% { transform: translateY(-14px) translateZ(30px); } }
+@keyframes marqueeDrift { from { transform: translateX(0); } to { transform: translateX(-33.333%); } }
+.marquee-drift { animation: marqueeDrift 32s linear infinite; will-change: transform; }
+.marquee-reverse { animation-direction: reverse; }
 .cube3d { position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; animation: spin3d 18s linear infinite; }
 .cube3d > span { position: absolute; inset: 0; border: 1px solid color-mix(in oklab, var(--primary) 45%, transparent); background: color-mix(in oklab, var(--primary) 7%, transparent); }
 .cube3d > span:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
@@ -201,16 +204,16 @@
 .cube3d.sky > span { border-color: color-mix(in oklab, var(--sky) 60%, transparent); background: color-mix(in oklab, var(--sky) 10%, transparent); }
 .ring3d { position: absolute; inset: 0; border-width: 2px; border-style: solid; border-radius: 9999px; animation: ringspin 30s linear infinite; }
 .grid3d { background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 48px 48px; transform: perspective(600px) rotateX(62deg); transform-origin: bottom; mask-image: linear-gradient(to top, black, transparent); opacity: .5; }
-.grid3d-dark { background-image: linear-gradient(color-mix(in oklab, var(--navy-foreground) 12%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--navy-foreground) 12%, transparent) 1px, transparent 1px); background-size: 56px 56px; transform: perspective(700px) rotateX(64deg); transform-origin: bottom; mask-image: linear-gradient(to top, black, transparent); opacity: .8; will-change: transform; }
+.grid3d-dark { background-image: linear-gradient(color-mix(in oklab, var(--navy-foreground) 12%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--navy-foreground) 12%, transparent) 1px, transparent 1px); background-size: 56px 56px; transform: perspective(700px) rotateX(64deg); transform-origin: bottom; mask-image: linear-gradient(to top, black, transparent); opacity: .8; }
 .float3d { animation: float3d 7s ease-in-out infinite; }
-.cube3d, .ring3d, .float3d { will-change: transform; }
+.cube3d, .float3d { will-change: transform; }
 a, button { transition: color .2s, background-color .2s, transform .2s, box-shadow .2s; }
 button:active, a:active { transform: scale(.98); }
-@keyframes pageEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.page-enter { animation: pageEnter .28s cubic-bezier(.22,1,.36,1) both; }
+@keyframes pageEnter { from { opacity: 0; } to { opacity: 1; } }
+.page-enter { animation: pageEnter .22s ease-out both; }
 
 /* Depth + readability helpers */
-.progress-glow { box-shadow: 0 0 14px color-mix(in oklab, var(--sky) 60%, transparent); }
+.progress-glow { /* The progress bar stays compositor-only: no animated glow repaint. */ }
 .depth-card {
   border: 1px solid var(--border);
   background: var(--card);
@@ -238,5 +241,6 @@ button:active, a:active { transform: scale(.98); }
 .mascot-float { animation: mascotFloat 3.6s ease-in-out infinite; }
 @keyframes mascotShadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.78); opacity: 0.6; } }
 .mascot-shadow { animation: mascotShadow 3.6s ease-in-out infinite; }
-.pointer-light { background: radial-gradient(circle at center, color-mix(in oklab, var(--sky) 20%, transparent), transparent 68%); }
+.pointer-light { background: radial-gradient(circle at center, color-mix(in oklab, var(--sky) 20%, transparent), transparent 68%); will-change: transform; }
+.motion-paused, .motion-paused * { animation-play-state: paused !important; }
 .dot-field { background-image: radial-gradient(color-mix(in oklab, var(--foreground) 16%, transparent) 1px, transparent 1.5px); background-size: 22px 22px; }

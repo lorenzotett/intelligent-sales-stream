@@ -19,6 +19,7 @@
 - Blog: five guides in EN/IT/ES chosen from keyword research (venture builder, validate a business idea, customer discovery, MVP development, corporate venture building), interactive checklist per article, WhatsApp + LinkedIn (Lorenzo Tettine) ending; blog in menu, footer, home, sitemap, llms.txt and structured data.
 - Home made lighter (films load on demand), shorter copy, more scroll effects, cookie consent reset; Jerry recommends a next step per section, points at headings, plays when idle or dropped; all pages checked from 320 to 1920 wide.
 - Italian and Spanish have their own addresses (/it, /es) with translated titles, hreflang and sitemap entries; language switch is a real link.
+- Animation performance pass: native one-shot card/line entrances, lighter touch layouts, no mobile video decoding, static Jerry vector with composited HTML eyes, fewer scroll measurements, compressed films from roughly 13 MB to 1.3 MB; 17 tests and desktop/mobile route checks passed.
 
 ## Open
 - None.

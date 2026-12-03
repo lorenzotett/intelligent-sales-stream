@@ -1,15 +1,20 @@
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 
-/** A thin line that draws itself from left to right while its block scrolls through the screen. */
+/** A native, one-shot line drawing: no scroll measurement after it appears. */
 export function ScrollLine({ className = "" }: { className?: string }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 90%", "start 35%"] });
-  const scaleX = useSpring(useTransform(scrollYProgress, [0, 1], [0, 1]), { stiffness: 120, damping: 24 });
+  const seen = useInView(ref, { once: true, amount: 0.6 });
   return (
     <div ref={ref} aria-hidden className={`h-0.5 overflow-hidden rounded-full bg-current/15 ${className}`}>
-      <motion.div style={{ scaleX: reduce ? 1 : scaleX }} className="h-full origin-left bg-sky" />
+      <div
+        className="h-full origin-left bg-sky"
+        style={{
+          transform: `scaleX(${reduce || seen ? 1 : 0})`,
+          transition: reduce ? undefined : "transform 420ms cubic-bezier(.22,1,.36,1)",
+        }}
+      />
     </div>
   );
 }

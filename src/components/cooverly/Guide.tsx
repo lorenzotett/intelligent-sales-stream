@@ -6,6 +6,7 @@ import { ArrowRight, X } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
 import { WHATSAPP_HREF, type SiteCopy } from "@/i18n/site";
 import { Mascot, type MascotPose } from "./Mascot";
+import { useLiteMotion } from "@/hooks/use-lite-motion";
 
 type TipKey = keyof SiteCopy["guide"]["tips"];
 type LinkKey = keyof SiteCopy["guide"]["links"];
@@ -63,6 +64,8 @@ export function Guide() {
   const { t } = useLang();
   const g = t.guide;
   const reduce = useReducedMotion();
+  const lite = useLiteMotion();
+  const calm = reduce || lite;
   const { pathname } = useLocation();
   const fallback = ROUTE_TIP[pathname] ?? "hero";
   const [tip, setTip] = useState<TipKey>(fallback);
@@ -111,25 +114,36 @@ export function Guide() {
     }
   });
 
-  // Jerry's eyes and body follow the pointer or the last touch, and he perks up over links and buttons.
+  // Pointer work is batched to one frame; touch scrolling never drives Jerry's tilt.
   useEffect(() => {
+    let frame = 0;
+    let latest: { x: number; y: number; target: EventTarget | null } | null = null;
+    let wasHot = false;
     const follow = (e: PointerEvent) => {
-      const el = body.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height / 2);
-      const dist = Math.hypot(dx, dy) || 1;
-      const pull = Math.min(1, dist / 140);
-      lookX.set((dx / dist) * pull);
-      lookY.set((dy / dist) * pull);
-      turn.set(Math.max(-1, Math.min(1, dx / 320)) * 22);
-      pointerAt.current = performance.now();
-      activeAt.current = pointerAt.current;
-      const target = e.target instanceof Element ? e.target.closest("a, button") : null;
-      setHot(!!target && !root.current?.contains(target));
+      if (e.type === "pointermove" && e.pointerType !== "mouse") return;
+      latest = { x: e.clientX, y: e.clientY, target: e.target };
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const el = body.current;
+        const point = latest;
+        if (!el || !point) return;
+        const r = el.getBoundingClientRect();
+        const dx = point.x - (r.left + r.width / 2);
+        const dy = point.y - (r.top + r.height / 2);
+        const dist = Math.hypot(dx, dy) || 1;
+        const pull = Math.min(1, dist / 140);
+        lookX.set((dx / dist) * pull);
+        lookY.set((dy / dist) * pull);
+        turn.set(Math.max(-1, Math.min(1, dx / 320)) * 22);
+        pointerAt.current = performance.now();
+        activeAt.current = pointerAt.current;
+        const target = point.target instanceof Element ? point.target.closest("a, button") : null;
+        const nextHot = !!target && !root.current?.contains(target);
+        if (nextHot !== wasHot) { wasHot = nextHot; setHot(nextHot); }
+      });
     };
-    const rest = () => { turn.set(0); setHot(false); };
+    const rest = () => { turn.set(0); if (wasHot) { wasHot = false; setHot(false); } };
     window.addEventListener("pointermove", follow, { passive: true });
     window.addEventListener("pointerdown", follow, { passive: true });
     window.addEventListener("pointerup", rest, { passive: true });
@@ -139,6 +153,7 @@ export function Guide() {
       window.removeEventListener("pointerdown", follow);
       window.removeEventListener("pointerup", rest);
       document.removeEventListener("pointerleave", rest);
+      if (frame) cancelAnimationFrame(frame);
     };
   }, [lookX, lookY, turn]);
 
@@ -155,53 +170,74 @@ export function Guide() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  // Which section is under the reader's eyes.
+  // Observe sections once, then measure only the active heading while scrolling.
   useEffect(() => {
     let frame = 0;
+    let settle = 0;
     let last = window.scrollY;
-    const measure = () => {
-      frame = 0;
-      const line = window.innerHeight * 0.55;
-      let found: TipKey = fallback;
-      let section: HTMLElement | null = null;
-      document.querySelectorAll<HTMLElement>("[data-guide]").forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.top <= line && r.bottom >= line) { found = el.dataset["guide"] as TipKey; section = el; }
-      });
-      setTip(found);
-      // A small arrow sits next to the heading of the part Jerry is talking about.
-      const heading = (section as HTMLElement | null)?.querySelector<HTMLElement>("h1, h2");
+    let current: HTMLElement | null = null;
+    let wasPointing = false;
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-guide]"));
+    const point = () => {
+      if (calm) return;
+      const heading = current?.querySelector<HTMLElement>("h1, h2");
       const hr = heading?.getBoundingClientRect();
-      if (hr && hr.top > 76 && hr.top < window.innerHeight - 140) {
+      const next = !!hr && hr.top > 76 && hr.top < window.innerHeight - 140;
+      if (hr && next) {
         arrowX.set(Math.max(1, hr.left - 26));
         arrowY.set(hr.top + Math.min(hr.height, 56) / 2 - 8);
-        setPointing(true);
-      } else setPointing(false);
-      if (Math.abs(window.scrollY - last) > 4) activeAt.current = performance.now();
-      // With no pointer around (a phone mid-scroll), the eyes follow the direction of travel.
-      if (Math.abs(window.scrollY - last) > 4 && performance.now() - pointerAt.current > 1200) {
-        lookX.set(-0.8);
-        lookY.set(window.scrollY > last ? 0.8 : -0.8);
       }
-      last = window.scrollY;
+      if (next !== wasPointing) { wasPointing = next; setPointing(next); }
     };
-    let settle = 0;
+    const measure = () => {
+      frame = 0;
+      const y = window.scrollY;
+      if (Math.abs(y - last) > 4) {
+        activeAt.current = performance.now();
+        // With no pointer around, the eyes follow the direction of travel.
+        if (!calm && performance.now() - pointerAt.current > 1200) {
+          lookX.set(-0.8);
+          lookY.set(y > last ? 0.8 : -0.8);
+        }
+      }
+      last = y;
+    };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(measure);
-      // Sections keep easing into place after the scroll stops: measure once more when they have settled.
+      // Reading a heading while motion values are being written forces a layout.
+      // Hide the pointer in motion and place it once, after the scroll settles.
+      if (wasPointing) { wasPointing = false; setPointing(false); }
       window.clearTimeout(settle);
-      settle = window.setTimeout(measure, 320);
+      settle = window.setTimeout(point, 140);
     };
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        current = entry.target as HTMLElement;
+        const key = current.dataset["guide"] as TipKey;
+        if (key) setTip(key);
+      }
+      point();
+    }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+    sections.forEach((section) => observer.observe(section));
+    const line = window.innerHeight * 0.55;
+    current = sections.find((section) => {
+      const r = section.getBoundingClientRect();
+      return r.top <= line && r.bottom >= line;
+    }) ?? null;
+    if (current?.dataset["guide"]) setTip(current.dataset["guide"] as TipKey);
     measure();
+    point();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
       window.clearTimeout(settle);
     };
-  }, [fallback, lookX, lookY, arrowX, arrowY]);
+  }, [fallback, lookX, lookY, arrowX, arrowY, calm]);
 
   // A new section brings a new tip, which steps back after a few seconds.
   useEffect(() => {
@@ -270,7 +306,7 @@ export function Guide() {
 
   return (
     <>
-    {!reduce && (
+    {!calm && (
       <motion.span
         aria-hidden
         className="pointer-events-none fixed left-0 top-0 z-20 text-sky"
@@ -290,8 +326,8 @@ export function Guide() {
         {menu ? (
           <motion.div
             key="menu" id="guide-menu" role="dialog" aria-label={g.label}
-            initial={{ opacity: 0, y: 12, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8, scale: 0.96 }}
-            transition={{ type: "spring", stiffness: 260, damping: 22 }}
+            initial={{ opacity: 0, y: calm ? 0 : 12, scale: calm ? 1 : 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: calm ? 0 : 8, scale: calm ? 1 : 0.96 }}
+            transition={calm ? { duration: 0.15 } : { type: "spring", stiffness: 260, damping: 22 }}
             className="pointer-events-auto w-[min(19rem,calc(100vw-1.5rem))] origin-bottom-right rounded-2xl border border-border bg-card p-3 shadow-[var(--shadow-lift)]"
           >
             <div className="flex items-center justify-between gap-2 px-2 pb-2">
@@ -309,8 +345,8 @@ export function Guide() {
         ) : bubble && !muted ? (
           <motion.div
             key={quip ?? tip}
-            initial={{ opacity: 0, y: 10, scale: 0.9, rotateX: reduce ? 0 : -35 }} animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }} exit={{ opacity: 0, scale: 0.94 }}
-            transition={{ type: "spring", stiffness: 240, damping: 20 }}
+            initial={{ opacity: 0, y: calm ? 0 : 10, scale: calm ? 1 : 0.9, rotateX: calm ? 0 : -35 }} animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }} exit={{ opacity: 0, scale: calm ? 1 : 0.94 }}
+            transition={calm ? { duration: 0.16 } : { type: "spring", stiffness: 240, damping: 20 }}
             style={{ transformPerspective: 600 }}
             className="pointer-events-auto relative mr-2 w-[min(17rem,calc(100vw-2rem))] origin-bottom-right rounded-2xl rounded-br-md border border-border bg-card py-3 pl-4 pr-9 shadow-[var(--shadow-lift)]"
           >
@@ -335,7 +371,7 @@ export function Guide() {
         onDragEnd={drop}
       >
         <span aria-hidden className={`absolute -bottom-2 left-1/2 h-2.5 w-11 -translate-x-1/2 rounded-full bg-foreground/20 blur-[3px] ${reduce ? "" : "mascot-shadow"}`} />
-        {!reduce && (
+        {!calm && (
           <motion.span
             key={tip} aria-hidden
             className="absolute inset-0 rounded-full border-2 border-sky"
@@ -346,14 +382,14 @@ export function Guide() {
         <motion.button
           ref={body}
           type="button" onClick={press} aria-label={menu ? g.close : g.open} aria-expanded={menu} aria-controls="guide-menu"
-          style={reduce ? undefined : { rotateX, rotateY: turn, rotateZ, y: lean }}
+          style={calm ? undefined : { rotateX, rotateY: turn, rotateZ, y: lean }}
           whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.94 }}
           className="pointer-events-auto relative grid h-16 w-16 cursor-grab place-items-center rounded-full border border-border bg-card shadow-[var(--shadow-lift)] active:cursor-grabbing sm:h-20 sm:w-20"
         >
           <svg viewBox="0 0 100 100" aria-hidden className="absolute inset-0 h-full w-full -rotate-90">
-            <motion.circle cx="50" cy="50" r="47" fill="none" stroke="var(--sky)" strokeWidth="4" strokeLinecap="round" style={{ pathLength: ring }} />
+            <motion.circle cx="50" cy="50" r="47" fill="none" stroke="var(--sky)" strokeWidth="4" strokeLinecap="round" style={{ pathLength: calm ? 1 : ring }} />
           </svg>
-          <motion.span key={tip} className="block w-[82%]" initial={reduce ? false : { scale: 0.7, rotateY: -90 }} animate={{ scale: 1, rotateY: 0 }} transition={{ type: "spring", stiffness: 220, damping: 14 }}>
+          <motion.span key={tip} className="block w-[82%]" initial={calm ? false : { scale: 0.7, rotateY: -90 }} animate={{ scale: 1, rotateY: 0 }} transition={calm ? { duration: 0 } : { type: "spring", stiffness: 220, damping: 14 }}>
             <motion.span className="block" animate={hop}>
               <span className={reduce ? "block" : "mascot-float block"}>
                 <Mascot pose={pose} flip look={{ x: lookX, y: lookY }} />

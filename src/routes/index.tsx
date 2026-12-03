@@ -16,8 +16,6 @@ import { MascotPeek } from "@/components/cooverly/Mascot";
 import { ScrollVideo } from "@/components/cooverly/ScrollVideo";
 import { ScrollMarquee } from "@/components/cooverly/ScrollMarquee";
 import { ScrollLine } from "@/components/cooverly/ScrollLine";
-import filmBuild from "@/assets/brand-motion-build.mp4.asset.json";
-import filmRise from "@/assets/brand-motion-rise.mp4.asset.json";
 import { darkAccents, lightAccents, pick } from "@/components/cooverly/accents";
 import { useLang } from "@/i18n/LanguageContext";
 import { pageHead } from "@/lib/seo";
@@ -80,7 +78,7 @@ function Index() {
         </div>
       </section>
 
-      <ScrollVideo src={filmBuild.url} kicker={t.films.a.k} title={t.films.a.t} />
+      <ScrollVideo src="/films/build.mp4" kicker={t.films.a.k} title={t.films.a.t} />
 
       {/* When */}
       <section id="who" data-guide="who" className="border-y border-border bg-card">
@@ -153,7 +151,7 @@ function Index() {
         </div>
       </section>
 
-      <ScrollVideo src={filmRise.url} dark kicker={t.films.b.k} title={t.films.b.t} />
+      <ScrollVideo src="/films/rise.mp4" dark kicker={t.films.b.k} title={t.films.b.t} />
 
       {/* Method */}
       <section id="method" data-guide="method" className="relative isolate overflow-hidden bg-navy text-navy-foreground">
