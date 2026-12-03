@@ -15,6 +15,7 @@ const ROUTE_TIP: Record<string, TipKey> = {
   "/about": "about",
   "/contact": "contact",
   "/privacy": "privacy",
+  "/blog": "blog",
 };
 const POSE: Partial<Record<TipKey, MascotPose>> = { hero: "wave", closing: "cheer", film: "idle", quiz: "cheer" };
 const MUTE_KEY = "cooverly-guide-muted";

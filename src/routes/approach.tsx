@@ -7,7 +7,7 @@ import { useLang } from "@/i18n/LanguageContext";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/approach")({
-  head: () => pageHead("/approach", "How we work — Cooverly",
+  head: () => pageHead("/approach", "How we work: validate, build, launch — Cooverly",
     "Cooverly's approach: three phases, clear decisions, separated budgets and defined responsibilities for new businesses and spin-offs."),
   component: ApproachPage,
 });

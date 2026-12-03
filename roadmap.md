@@ -16,6 +16,7 @@
 - New logo in header, footer and browser tab; whole site re-skinned to ink, white and mint; logo character added as a scroll guide on every page (tips per section, quick menu, peeks over cards); films shown in ink and mint.
 - Logo character named Jerry in the guide label, introduction and accessible controls in EN, IT and ES.
 - Jerry made interactive: eyes and body follow the pointer or touch, he can be dragged and springs back, throws sparks when tapped or at the end of a page, perks up over links; peeking Jerry ducks when tapped; a mint light follows the pointer and taps leave a ring; cookie notice no longer blocks Jerry.
+- Blog: five guides in EN/IT/ES chosen from keyword research (venture builder, validate a business idea, customer discovery, MVP development, corporate venture building), interactive checklist per article, WhatsApp + LinkedIn (Lorenzo Tettine) ending; blog in menu, footer, home, sitemap, llms.txt and structured data.
 
 ## Open
 - None.

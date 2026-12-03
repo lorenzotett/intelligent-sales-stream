@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useLang } from "@/i18n/LanguageContext";
-import { CONTACT, WHATSAPP_HREF } from "@/i18n/site";
+import { CONTACT, LINKEDIN_URL, WHATSAPP_HREF } from "@/i18n/site";
 import { Wordmark } from "./Wordmark";
 
 export function SiteFooter() {
@@ -21,6 +21,8 @@ export function SiteFooter() {
             <li><a href="/#capabilities" className="hover:text-sky hover:underline">{t.nav.what}</a></li>
             <li><Link to="/approach" className="hover:text-sky hover:underline">{t.nav.how}</Link></li>
             <li><Link to="/about" className="hover:text-sky hover:underline">{t.nav.about}</Link></li>
+            <li><Link to="/method" className="hover:text-sky hover:underline">{t.nav.methodNav}</Link></li>
+            <li><Link to="/blog" className="hover:text-sky hover:underline">{t.nav.blog}</Link></li>
             <li><Link to="/contact" className="hover:text-accent-warm hover:underline">{t.contact.eyebrow}</Link></li>
           </ul>
         </div>
@@ -30,6 +32,7 @@ export function SiteFooter() {
             <li><a href={`mailto:${CONTACT.email}`} className="hover:text-sky hover:underline">{CONTACT.email}</a></li>
             <li><a href={CONTACT.phoneHref} className="hover:text-sky hover:underline">{CONTACT.phoneDisplay}</a></li>
             <li><a href={WHATSAPP_HREF} target="_blank" rel="noreferrer" className="hover:text-accent-warm hover:underline">WhatsApp</a></li>
+            {LINKEDIN_URL ? <li><a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="hover:text-sky hover:underline">LinkedIn</a></li> : null}
           </ul>
         </div>
         <div className="md:col-span-2">

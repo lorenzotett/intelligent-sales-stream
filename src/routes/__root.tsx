@@ -1,6 +1,7 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { LINKEDIN_URL } from "@/i18n/site";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import { CookieBanner } from "@/components/cooverly/CookieBanner";
 
@@ -65,13 +66,14 @@ export const Route = createRootRoute({
             "Venture development partner helping entrepreneurs and established companies validate, build and launch new businesses and corporate spin-offs.",
           email: "lorenzo.tttine@gmail.com",
           vatID: "10904471215",
+          founder: { "@type": "Person", name: "Lorenzo Tettine", jobTitle: "Founder, Cooverly", worksFor: { "@type": "Organization", name: "Cooverly" }, ...(LINKEDIN_URL ? { sameAs: [LINKEDIN_URL] } : {}) },
           contactPoint: [{
             "@type": "ContactPoint",
             telephone: "+39-378-405-7222",
             contactType: "sales",
             availableLanguage: ["English", "Spanish", "Italian"],
           }],
-          knowsAbout: ["Venture building", "Corporate spin-offs", "Business validation", "MVP development", "Go-to-market strategy", "New business lines"],
+          knowsAbout: ["Venture building", "Venture builder", "Venture studio", "Corporate venture building", "Customer discovery", "Corporate spin-offs", "Business validation", "MVP development", "Go-to-market strategy", "New business lines"],
           areaServed: ["United Arab Emirates", "Cayman Islands", "Switzerland", "Singapore", "Luxembourg", "Monaco", "United States", "United Kingdom", "Spain", "Italy"].map((name) => ({ "@type": "Country", name })),
           makesOffer: ["Validate: market research and business model validation", "Build & Launch: product development and market launch", "Operate & Grow: post-launch growth and operational direction"].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, serviceType: "Venture development", areaServed: "Worldwide (remote)" } })),
         }),

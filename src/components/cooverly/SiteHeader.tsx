@@ -17,6 +17,7 @@ export function SiteHeader() {
     <Link key="h" to="/approach" onClick={onClick} className="nav-link" activeProps={{ "aria-current": "page" }}>{t.nav.how}</Link>,
     <Link key="m" to="/method" onClick={onClick} className="nav-link" activeProps={{ "aria-current": "page" }}>{t.nav.methodNav}</Link>,
     <Link key="a" to="/about" onClick={onClick} className="nav-link" activeProps={{ "aria-current": "page" }}>{t.nav.about}</Link>,
+    <Link key="b" to="/blog" onClick={onClick} className="nav-link" activeProps={{ "aria-current": "page" }}>{t.nav.blog}</Link>,
     <a key="q" href="/#quiz" onClick={onClick} className="nav-link">{t.nav.quiz}</a>,
   ];
   return (
@@ -24,9 +25,9 @@ export function SiteHeader() {
       <div className="container-site flex h-16 items-center justify-between gap-4">
         <Link to="/" aria-label={t.nav.home} className="flex items-center gap-3">
           <Wordmark />
-          <span className="hidden text-[13px] font-medium text-muted-foreground xl:inline">{t.descriptor}</span>
+          <span className="hidden text-[13px] font-medium text-muted-foreground 2xl:inline">{t.descriptor}</span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-7 text-[15px] lg:flex">{links()}</nav>
+        <nav aria-label="Main" className="hidden items-center gap-5 whitespace-nowrap text-[15px] lg:flex xl:gap-7">{links()}</nav>
         <div className="hidden items-center gap-3 lg:flex">
           <LangSwitch />
           <Button asChild className="h-10 rounded-full px-5 hover:bg-primary-hover">

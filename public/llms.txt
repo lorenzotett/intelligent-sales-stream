@@ -15,9 +15,19 @@ Focus: digital initiatives (software, platforms, new services, new business line
 - [Home](https://cooverly.com/)
 - [Approach](https://cooverly.com/approach)
 - [Method](https://cooverly.com/method): seven-step method from market research and customer validation to MVP, pilot launch and scaling.
+- [Blog](https://cooverly.com/blog): practical guides on building a new business.
 - [About](https://cooverly.com/about)
 - [Contact](https://cooverly.com/contact)
 
+## Guides
+- [What is a venture builder? How venture building works](https://cooverly.com/blog/what-is-a-venture-builder): what a venture builder or venture studio does, how it differs from an agency or accelerator, when it fits.
+- [How to validate a business idea before you build it](https://cooverly.com/blog/how-to-validate-a-business-idea): customer and problem definition, market research, willingness to pay, proceed/change/stop decision.
+- [Customer discovery: how to run interviews that tell you the truth](https://cooverly.com/blog/customer-discovery-interviews): discovery vs validation, who to interview, which questions work.
+- [MVP development: what to build first and what to leave out](https://cooverly.com/blog/mvp-development-what-to-build-first): MVP vs prototype, scoping, pilot launch and measurement.
+- [Corporate venture building: launching a new business line or spin-off](https://cooverly.com/blog/corporate-venture-building-spin-off): new line vs spin-off, sponsorship, staged budgets, governance.
+
 ## Contact
+- Founder and point of contact: Lorenzo Tettine
+- LinkedIn: https://www.linkedin.com/in/lorenzo-tettine
 - Email: lorenzo.tttine@gmail.com
 - WhatsApp / phone: +39 378 405 7222

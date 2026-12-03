@@ -19,10 +19,11 @@ import filmRise from "@/assets/brand-motion-rise.mp4.asset.json";
 import { darkAccents, lightAccents, pick } from "@/components/cooverly/accents";
 import { useLang } from "@/i18n/LanguageContext";
 import { pageHead } from "@/lib/seo";
+import { BlogStrip } from "@/components/cooverly/BlogParts";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("/", "Cooverly — New Businesses & Corporate Spin-offs",
-    "Venture development partner for founders, companies and family holdings in Dubai, the Cayman Islands, Switzerland, Singapore, the US and Europe: validate, build and launch new businesses and spin-offs."),
+  head: () => pageHead("/", "Cooverly — Venture Building for New Businesses & Spin-offs",
+    "Venture development partner and venture builder for founders, companies and family holdings in Dubai, the Cayman Islands, Switzerland, Singapore, the US and Europe: validate, build and launch new businesses and spin-offs."),
   component: Index,
 });
 
@@ -245,6 +246,8 @@ function Index() {
           ))}
         </Accordion>
       </section>
+
+      <BlogStrip />
 
       {/* Closing */}
       <section data-guide="closing" className="container-site relative pb-20 pt-10">
