@@ -1,5 +1,5 @@
-import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 export type MascotPose = "wave" | "point" | "cheer" | "idle";
@@ -27,14 +27,34 @@ export function Mascot({
   className,
 }: {
   pose?: MascotPose;
-  /** Where the eyes look, each axis from -1 to 1. */
-  look?: { x: number; y: number };
+  /** Where the eyes look, each axis from -1 to 1. Motion values let the eyes follow the pointer without re-rendering. */
+  look?: { x: number; y: number } | { x: MotionValue<number>; y: MotionValue<number> };
   /** Mirror the character so the arm is on the left. */
   flip?: boolean;
   className?: string;
 }) {
   const reduce = useReducedMotion();
   const quick = pose === "wave" || pose === "cheer";
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const lx = look.x;
+  const ly = look.y;
+  useEffect(() => {
+    if (typeof lx === "number" || typeof ly === "number") {
+      if (typeof lx === "number") mx.set(lx);
+      if (typeof ly === "number") my.set(ly);
+      return;
+    }
+    mx.set(lx.get());
+    my.set(ly.get());
+    const offX = lx.on("change", (v) => mx.set(v));
+    const offY = ly.on("change", (v) => my.set(v));
+    return () => { offX(); offY(); };
+  }, [lx, ly, mx, my]);
+  const sx = useSpring(mx, { stiffness: 160, damping: 16 });
+  const sy = useSpring(my, { stiffness: 160, damping: 16 });
+  const eyeX = useTransform(sx, (v) => v * 3.8 * (flip ? -1 : 1));
+  const eyeY = useTransform(sy, (v) => v * 3.2);
   return (
     <svg viewBox="0 0 120 120" aria-hidden className={cn("overflow-visible", className)} style={flip ? { transform: "scaleX(-1)" } : undefined}>
       <g transform="translate(3 4)">
@@ -57,7 +77,7 @@ export function Mascot({
       <circle cx="22" cy="88" r="4.4" fill={MINT} />
       <circle cx="28" cy="85" r="4.4" fill={MINT} />
       <circle cx="35" cy="87" r="4.4" fill={MINT} />
-      <motion.g initial={false} animate={{ x: look.x * 3.5 * (flip ? -1 : 1), y: look.y * 3 }} transition={{ type: "spring", stiffness: 120, damping: 14 }}>
+      <motion.g style={{ x: eyeX, y: eyeY }}>
         <g className="mascot-eyes">
           <ellipse cx="48" cy="61" rx="3.4" ry="5" fill={INK} />
           <ellipse cx="66" cy="61" rx="3.4" ry="5" fill={INK} />
@@ -77,15 +97,22 @@ export function MascotPeek({ pose = "wave", flip = false, className }: { pose?: 
   const ref = useRef<HTMLDivElement>(null);
   // Watch the frame, not the character: the character starts hidden below the edge.
   const seen = useInView(ref, { amount: 0.5, margin: "0px 0px -12% 0px" });
-  const up = seen || !!reduce;
+  // Tap the character and it ducks behind the edge, then pops back up.
+  const [duck, setDuck] = useState(false);
+  useEffect(() => {
+    if (!duck) return;
+    const back = window.setTimeout(() => setDuck(false), 700);
+    return () => window.clearTimeout(back);
+  }, [duck]);
+  const up = (seen || !!reduce) && !duck;
   return (
-    <div ref={ref} aria-hidden className={cn("pointer-events-none h-16 w-24 overflow-hidden sm:h-20 sm:w-28", className)}>
+    <div ref={ref} aria-hidden onPointerDown={() => setDuck(true)} className={cn("h-16 w-24 cursor-pointer overflow-hidden sm:h-20 sm:w-28", className)}>
       <motion.div
         initial={false}
         animate={{ y: up ? "0%" : "100%", rotate: up ? 0 : flip ? 14 : -14 }}
         transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 150, damping: 13, delay: up ? 0.15 : 0 }}
       >
-        <Mascot pose={pose} flip={flip} className="w-full" />
+        <Mascot pose={duck ? "cheer" : pose} flip={flip} className="w-full" />
       </motion.div>
     </div>
   );

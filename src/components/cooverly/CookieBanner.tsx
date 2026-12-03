@@ -15,8 +15,8 @@ export function CookieBanner() {
   }
   if (!show) return null;
   return (
-    <div role="region" aria-label={t.cookies.title} className="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-5">
-      <div className="mx-auto flex max-w-3xl flex-col gap-3 rounded-xl border border-border bg-card p-4 shadow-[var(--shadow-soft)] sm:flex-row sm:items-center sm:gap-5">
+    <div role="region" aria-label={t.cookies.title} className="pointer-events-none fixed inset-x-0 bottom-0 z-50 p-3 sm:p-5">
+      <div className="pointer-events-auto mx-auto flex max-w-3xl flex-col gap-3 rounded-xl border border-border bg-card p-4 shadow-[var(--shadow-soft)] sm:flex-row sm:items-center sm:gap-5">
         <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
           <strong className="text-foreground">{t.cookies.title}.</strong> {t.cookies.body}{" "}
           <Link to="/privacy" className="text-primary underline underline-offset-2">{t.cookies.manage}</Link>

@@ -3,6 +3,7 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { ScrollProgress } from "./ScrollProgress";
 import { Guide } from "./Guide";
+import { PointerLight } from "./PointerLight";
 import { useLang } from "@/i18n/LanguageContext";
 
 export function PageShell({ children }: { children: ReactNode }) {
@@ -14,6 +15,7 @@ export function PageShell({ children }: { children: ReactNode }) {
       <SiteHeader />
       <main id="main" key={lang} className="page-enter flex-1">{children}</main>
       <SiteFooter />
+      <PointerLight />
       <Guide />
     </div>
   );

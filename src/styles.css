@@ -236,4 +236,7 @@ button:active, a:active { transform: scale(.98); }
 @keyframes mascotFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 .mascot-eyes { transform-box: fill-box; transform-origin: center; animation: mascotBlink 4.6s infinite; }
 .mascot-float { animation: mascotFloat 3.6s ease-in-out infinite; }
+@keyframes mascotShadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.78); opacity: 0.6; } }
+.mascot-shadow { animation: mascotShadow 3.6s ease-in-out infinite; }
+.pointer-light { background: radial-gradient(circle at center, color-mix(in oklab, var(--sky) 20%, transparent), transparent 68%); }
 .dot-field { background-image: radial-gradient(color-mix(in oklab, var(--foreground) 16%, transparent) 1px, transparent 1.5px); background-size: 22px 22px; }

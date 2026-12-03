@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from "framer-motion";
+import { AnimatePresence, motion, useAnimationControls, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from "framer-motion";
 import { ArrowRight, X } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
 import { WHATSAPP_HREF, type SiteCopy } from "@/i18n/site";
@@ -22,6 +22,29 @@ const COOKIE_KEY = "cooverly-cookie-consent";
 const SHOW_MS = 9000;
 const SHOW_MS_PHONE = 5000;
 
+const SPARKS = ["bg-sky", "bg-foreground", "bg-danger-brand"] as const;
+
+/** Sparks thrown out when Jerry is tapped, dropped or reaches the end of the page. */
+function Burst() {
+  return (
+    <span aria-hidden className="pointer-events-none absolute inset-0">
+      {Array.from({ length: 12 }, (_, i) => {
+        const angle = (i / 12) * Math.PI * 2;
+        const reach = 44 + (i % 3) * 14;
+        return (
+          <motion.span
+            key={i}
+            className={`absolute left-1/2 top-1/2 -ml-1 -mt-1 h-2 w-2 rounded-full ${SPARKS[i % 3] ?? "bg-sky"}`}
+            initial={{ x: 0, y: 0, scale: 0.4, opacity: 1 }}
+            animate={{ x: Math.cos(angle) * reach, y: Math.sin(angle) * reach - 10, scale: [0.4, 1.3, 0.2], opacity: [1, 1, 0] }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          />
+        );
+      })}
+    </span>
+  );
+}
+
 /**
  * The logo character as a companion: it stays in the corner, follows the scroll,
  * and explains the section you are reading. Sections opt in with `data-guide`.
@@ -37,8 +60,18 @@ export function Guide() {
   const [menu, setMenu] = useState(false);
   const [muted, setMuted] = useState(false);
   const [lifted, setLifted] = useState(false);
-  const [down, setDown] = useState(true);
+  const [hot, setHot] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [burst, setBurst] = useState(0);
   const root = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLButtonElement>(null);
+  const dragged = useRef(false);
+  const pointerAt = useRef(0);
+  const celebrated = useRef(false);
+  const hop = useAnimationControls();
+  const lookX = useMotionValue(-1);
+  const lookY = useMotionValue(0);
+  const turn = useSpring(0, { stiffness: 140, damping: 16 });
 
   const { scrollY, scrollYProgress } = useScroll();
   const velocity = useSpring(useVelocity(scrollY), { stiffness: 120, damping: 22 });
@@ -46,6 +79,51 @@ export function Guide() {
   const rotateZ = useTransform(velocity, [-2500, 0, 2500], [-10, 0, 10]);
   const lean = useTransform(velocity, [-2500, 0, 2500], [-10, 0, 10]);
   const ring = useSpring(scrollYProgress, { stiffness: 140, damping: 26 });
+
+  const celebrate = () => {
+    if (reduce) return;
+    setBurst((n) => n + 1);
+    void hop.start({ y: [0, -22, 0, -8, 0], scaleY: [1, 1.12, 0.86, 1.04, 1], transition: { duration: 0.7, ease: "easeOut" } });
+  };
+
+  // Reaching the end of a long page earns a small celebration, once per visit to the bottom.
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    if (v < 0.6) celebrated.current = false;
+    if (v > 0.985 && !celebrated.current && document.documentElement.scrollHeight > window.innerHeight * 1.5) {
+      celebrated.current = true;
+      celebrate();
+    }
+  });
+
+  // Jerry's eyes and body follow the pointer or the last touch, and he perks up over links and buttons.
+  useEffect(() => {
+    const follow = (e: PointerEvent) => {
+      const el = body.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height / 2);
+      const dist = Math.hypot(dx, dy) || 1;
+      const pull = Math.min(1, dist / 140);
+      lookX.set((dx / dist) * pull);
+      lookY.set((dy / dist) * pull);
+      turn.set(Math.max(-1, Math.min(1, dx / 320)) * 22);
+      pointerAt.current = performance.now();
+      const target = e.target instanceof Element ? e.target.closest("a, button") : null;
+      setHot(!!target && !root.current?.contains(target));
+    };
+    const rest = () => { turn.set(0); setHot(false); };
+    window.addEventListener("pointermove", follow, { passive: true });
+    window.addEventListener("pointerdown", follow, { passive: true });
+    window.addEventListener("pointerup", rest, { passive: true });
+    document.addEventListener("pointerleave", rest);
+    return () => {
+      window.removeEventListener("pointermove", follow);
+      window.removeEventListener("pointerdown", follow);
+      window.removeEventListener("pointerup", rest);
+      document.removeEventListener("pointerleave", rest);
+    };
+  }, [lookX, lookY, turn]);
 
   // Stored choices are read after hydration so server and client render the same thing.
   useEffect(() => {
@@ -73,7 +151,11 @@ export function Guide() {
         if (r.top <= line && r.bottom >= line) found = el.dataset["guide"] as TipKey;
       });
       setTip(found);
-      if (Math.abs(window.scrollY - last) > 4) setDown(window.scrollY > last);
+      // With no pointer around (a phone mid-scroll), the eyes follow the direction of travel.
+      if (Math.abs(window.scrollY - last) > 4 && performance.now() - pointerAt.current > 1200) {
+        lookX.set(-0.8);
+        lookY.set(window.scrollY > last ? 0.8 : -0.8);
+      }
       last = window.scrollY;
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(measure); };
@@ -85,7 +167,7 @@ export function Guide() {
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [fallback]);
+  }, [fallback, lookX, lookY]);
 
   // A new section brings a new tip, which steps back after a few seconds.
   useEffect(() => {
@@ -115,7 +197,13 @@ export function Guide() {
   };
 
   const text = g.tips[tip] ?? g.tips[fallback];
-  const pose: MascotPose = menu ? "wave" : POSE[tip] ?? "point";
+  const pose: MascotPose = menu ? "wave" : dragging || hot ? "cheer" : POSE[tip] ?? "point";
+  const press = () => {
+    // A drag ends with a click too: that one must not open the menu.
+    if (dragged.current) { dragged.current = false; return; }
+    setMenu((m) => !m);
+    celebrate();
+  };
   const linkCls = "flex min-h-11 items-center justify-between gap-3 rounded-xl px-3 py-2 text-[15px] font-medium transition-colors hover:bg-sky/20";
 
   return (
@@ -161,23 +249,43 @@ export function Guide() {
         ) : null}
       </AnimatePresence>
 
-      <div style={{ perspective: 500 }}>
+      <motion.div
+        style={{ perspective: 500 }}
+        className="pointer-events-auto relative touch-none"
+        drag={!reduce} dragSnapToOrigin dragElastic={0.5} dragConstraints={{ top: -260, left: -240, right: 12, bottom: 12 }}
+        dragTransition={{ bounceStiffness: 260, bounceDamping: 14 }}
+        whileDrag={{ scale: 1.18 }}
+        onDragStart={() => { dragged.current = true; setDragging(true); setMenu(false); }}
+        onDragEnd={() => { setDragging(false); celebrate(); window.setTimeout(() => { dragged.current = false; }, 80); }}
+      >
+        <span aria-hidden className={`absolute -bottom-2 left-1/2 h-2.5 w-11 -translate-x-1/2 rounded-full bg-foreground/20 blur-[3px] ${reduce ? "" : "mascot-shadow"}`} />
+        {!reduce && (
+          <motion.span
+            key={tip} aria-hidden
+            className="absolute inset-0 rounded-full border-2 border-sky"
+            initial={{ scale: 1, opacity: 0.7 }} animate={{ scale: 1.9, opacity: 0 }} transition={{ duration: 1.1, ease: "easeOut" }}
+          />
+        )}
+        {burst > 0 && <Burst key={burst} />}
         <motion.button
-          type="button" onClick={() => setMenu((m) => !m)} aria-label={menu ? g.close : g.open} aria-expanded={menu} aria-controls="guide-menu"
-          style={reduce ? undefined : { rotateX, rotateZ, y: lean }}
+          ref={body}
+          type="button" onClick={press} aria-label={menu ? g.close : g.open} aria-expanded={menu} aria-controls="guide-menu"
+          style={reduce ? undefined : { rotateX, rotateY: turn, rotateZ, y: lean }}
           whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.94 }}
-          className="pointer-events-auto relative grid h-16 w-16 place-items-center rounded-full border border-border bg-card shadow-[var(--shadow-lift)] sm:h-20 sm:w-20"
+          className="pointer-events-auto relative grid h-16 w-16 cursor-grab place-items-center rounded-full border border-border bg-card shadow-[var(--shadow-lift)] active:cursor-grabbing sm:h-20 sm:w-20"
         >
           <svg viewBox="0 0 100 100" aria-hidden className="absolute inset-0 h-full w-full -rotate-90">
             <motion.circle cx="50" cy="50" r="47" fill="none" stroke="var(--sky)" strokeWidth="4" strokeLinecap="round" style={{ pathLength: ring }} />
           </svg>
           <motion.span key={tip} className="block w-[82%]" initial={reduce ? false : { scale: 0.7, rotateY: -90 }} animate={{ scale: 1, rotateY: 0 }} transition={{ type: "spring", stiffness: 220, damping: 14 }}>
-            <span className={reduce ? "block" : "mascot-float block"}>
-              <Mascot pose={pose} flip look={{ x: menu ? 0 : -1, y: menu ? 0 : down ? 0.8 : -0.8 }} />
-            </span>
+            <motion.span className="block" animate={hop}>
+              <span className={reduce ? "block" : "mascot-float block"}>
+                <Mascot pose={pose} flip look={{ x: lookX, y: lookY }} />
+              </span>
+            </motion.span>
           </motion.span>
         </motion.button>
-      </div>
+      </motion.div>
     </div>
   );
 }
