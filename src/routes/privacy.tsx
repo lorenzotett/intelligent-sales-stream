@@ -2,9 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/cooverly/PageShell";
 import { useLang } from "@/i18n/LanguageContext";
 import { pageHead } from "@/lib/seo";
+import { copy } from "@/i18n/site";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => pageHead("/privacy", "Privacy policy — Cooverly", "How Cooverly handles personal data shared through cooverly.com and project enquiries."),
+  head: ({ match }) => { const m = copy[match.context.lang].privacy; return pageHead("/privacy", match.context.lang, m.metaTitle, m.metaDesc); },
   component: PrivacyPage,
 });
 

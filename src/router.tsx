@@ -1,5 +1,7 @@
 import { createRouter, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
+import { langOf, localePath, stripLang } from "@/lib/locale";
+import type { Lang } from "@/i18n/site";
 
 function DefaultErrorComponent({ error, reset }: ErrorComponentProps) {
   const err = error as Error;
@@ -56,8 +58,26 @@ function DefaultErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const getRouter = () => {
+  // One router per request on the server, so this holds the language of the request being rendered.
+  let serverLang: Lang = "en";
+  const current = (): Lang => (typeof window === "undefined" ? serverLang : langOf(window.location.pathname));
   const router = createRouter({
     routeTree,
+    // /it/... and /es/... are the same pages in another language: the prefix is
+    // taken off before matching and put back on every link the site builds.
+    rewrite: {
+      input: ({ url }) => {
+        const lang = langOf(url.pathname);
+        if (typeof window === "undefined") serverLang = lang;
+        if (lang !== "en") url.pathname = stripLang(url.pathname);
+        return url;
+      },
+      output: ({ url }) => {
+        const lang = current();
+        if (lang !== "en") url.pathname = localePath(lang, url.pathname);
+        return url;
+      },
+    },
     context: {},
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,

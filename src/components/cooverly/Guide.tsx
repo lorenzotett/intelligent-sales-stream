@@ -298,7 +298,7 @@ export function Guide() {
               <p className="font-display text-base font-bold">{g.menu}</p>
               <button type="button" onClick={() => setMenu(false)} aria-label={g.close} className="grid h-9 w-9 place-items-center rounded-full hover:bg-muted"><X className="h-4 w-4" /></button>
             </div>
-            <a href="/#quiz" onClick={() => setMenu(false)} className={linkCls}>{g.links.quiz}<ArrowRight className="h-4 w-4 shrink-0 text-sky-deep" /></a>
+            <Link to="/" hash="quiz" onClick={() => setMenu(false)} className={linkCls}>{g.links.quiz}<ArrowRight className="h-4 w-4 shrink-0 text-sky-deep" /></Link>
             <Link to="/method" className={linkCls}>{g.links.method}<ArrowRight className="h-4 w-4 shrink-0 text-sky-deep" /></Link>
             <Link to="/contact" className={linkCls}>{g.links.contact}<ArrowRight className="h-4 w-4 shrink-0 text-sky-deep" /></Link>
             <a href={WHATSAPP_HREF} target="_blank" rel="noreferrer" className={linkCls}>{g.links.whatsapp}<ArrowRight className="h-4 w-4 shrink-0 text-sky-deep" /></a>
@@ -316,7 +316,7 @@ export function Guide() {
           >
             <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-sky-deep">{g.label}</p>
             <p className="mt-1 text-[15px] leading-snug">{text}</p>
-            {nextKey === "quiz" && <a href="/#quiz" className={nextCls}>{g.links.quiz}<ArrowRight className="ml-1 inline h-3.5 w-3.5" /></a>}
+            {nextKey === "quiz" && <Link to="/" hash="quiz" className={nextCls}>{g.links.quiz}<ArrowRight className="ml-1 inline h-3.5 w-3.5" /></Link>}
             {nextKey === "method" && <Link to="/method" className={nextCls}>{g.links.method}<ArrowRight className="ml-1 inline h-3.5 w-3.5" /></Link>}
             {nextKey === "contact" && <Link to="/contact" className={nextCls}>{g.links.contact}<ArrowRight className="ml-1 inline h-3.5 w-3.5" /></Link>}
             {nextKey === "whatsapp" && <a href={WHATSAPP_HREF} target="_blank" rel="noreferrer" className={nextCls}>{g.links.whatsapp}<ArrowRight className="ml-1 inline h-3.5 w-3.5" /></a>}

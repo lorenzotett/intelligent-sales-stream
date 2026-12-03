@@ -5,10 +5,10 @@ import { PageShell, Eyebrow } from "@/components/cooverly/PageShell";
 import { lightAccents, pick } from "@/components/cooverly/accents";
 import { useLang } from "@/i18n/LanguageContext";
 import { pageHead } from "@/lib/seo";
+import { copy } from "@/i18n/site";
 
 export const Route = createFileRoute("/approach")({
-  head: () => pageHead("/approach", "How we work: validate, build, launch — Cooverly",
-    "Cooverly's approach: three phases, clear decisions, separated budgets and defined responsibilities for new businesses and spin-offs."),
+  head: ({ match }) => { const m = copy[match.context.lang].approach; return pageHead("/approach", match.context.lang, m.metaTitle, m.metaDesc); },
   component: ApproachPage,
 });
 

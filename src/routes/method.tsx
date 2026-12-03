@@ -8,10 +8,10 @@ import { DepthBand } from "@/components/cooverly/DepthBand";
 import { lightAccents, darkAccents, pick } from "@/components/cooverly/accents";
 import { useLang } from "@/i18n/LanguageContext";
 import { pageHead } from "@/lib/seo";
+import { copy } from "@/i18n/site";
 
 export const Route = createFileRoute("/method")({
-  head: () => pageHead("/method", "Our method: market research, validation & MVP — Cooverly",
-    "Cooverly's seven-step venture method: discovery, market research, customer validation, business model, MVP design, MVP build and pilot launch, then measure and scale."),
+  head: ({ match }) => { const m = copy[match.context.lang].seo.method; return pageHead("/method", match.context.lang, m.title, m.desc); },
   component: MethodPage,
 });
 

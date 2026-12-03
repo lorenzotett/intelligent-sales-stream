@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { POSTS } from "@/i18n/blog";
-
-const BASE_URL = "https://cooverly.com";
+import { LANGS } from "@/lib/locale";
+import { abs } from "@/lib/seo";
 
 const ROUTES = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
@@ -18,23 +18,17 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const today = new Date().toISOString().slice(0, 10);
-        const posts = POSTS.map((p) => [
+        // One entry per page and language, each listing its translations.
+        const entry = (path: string, extra: string[] = []) => LANGS.map((lang) => [
           `  <url>`,
-          `    <loc>${BASE_URL}/blog/${p.slug}</loc>`,
-          `    <lastmod>${p.date}</lastmod>`,
+          `    <loc>${abs(lang, path)}</loc>`,
+          ...LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${abs(l, path)}"/>`),
+          `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs("en", path)}"/>`,
+          ...extra,
           `  </url>`,
         ].join("\n"));
-        const urls = ROUTES.map((e) => {
-          return [
-            `  <url>`,
-            `    <loc>${BASE_URL}${e.path}</loc>`,
-            `    <lastmod>${today}</lastmod>`,
-            `    <changefreq>${e.changefreq}</changefreq>`,
-            `    <priority>${e.priority}</priority>`,
-            `  </url>`,
-          ].join("\n");
-        });
+        const urls = ROUTES.flatMap((e) => entry(e.path, [`    <changefreq>${e.changefreq}</changefreq>`, `    <priority>${e.priority}</priority>`]));
+        const posts = POSTS.flatMap((p) => entry(`/blog/${p.slug}`, [`    <lastmod>${p.date}</lastmod>`]));
 
         const xml = [
           `<?xml version="1.0" encoding="UTF-8"?>`,

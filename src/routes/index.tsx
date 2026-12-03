@@ -21,11 +21,11 @@ import filmRise from "@/assets/brand-motion-rise.mp4.asset.json";
 import { darkAccents, lightAccents, pick } from "@/components/cooverly/accents";
 import { useLang } from "@/i18n/LanguageContext";
 import { pageHead } from "@/lib/seo";
+import { copy } from "@/i18n/site";
 import { BlogStrip } from "@/components/cooverly/BlogParts";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("/", "Cooverly — Venture Building for New Businesses & Spin-offs",
-    "Venture development partner for founders and companies in Dubai, Switzerland, the US and Europe: we validate, build and launch new businesses and spin-offs."),
+  head: ({ match }) => { const m = copy[match.context.lang].seo.home; return pageHead("/", match.context.lang, m.title, m.desc); },
   component: Index,
 });
 

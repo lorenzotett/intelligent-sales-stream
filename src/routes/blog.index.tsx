@@ -4,29 +4,33 @@ import { Reveal } from "@/components/cooverly/Reveal";
 import { BlogCta, PostCard } from "@/components/cooverly/BlogParts";
 import { useLang } from "@/i18n/LanguageContext";
 import { AUTHOR, blogUi, getPosts } from "@/i18n/blog";
-import { pageHead } from "@/lib/seo";
+import { abs, BASE, pageHead } from "@/lib/seo";
+import { copy } from "@/i18n/site";
 
-const BASE = "https://cooverly.com";
 
 export const Route = createFileRoute("/blog/")({
-  head: () => ({
-    ...pageHead("/blog", "Blog: venture building, validation & MVP guides — Cooverly",
-      "Practical guides from Cooverly on venture building, how to validate a business idea, customer discovery, MVP development and corporate spin-offs."),
-    scripts: [{
-      type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Blog",
-        name: "Cooverly blog",
-        url: `${BASE}/blog`,
-        publisher: { "@type": "Organization", name: "Cooverly", url: BASE },
-        blogPost: getPosts("en").map((p) => ({
-          "@type": "BlogPosting", headline: p.title, url: `${BASE}/blog/${p.slug}`, datePublished: p.date,
-          author: { "@type": "Person", name: AUTHOR },
-        })),
-      }),
-    }],
-  }),
+  head: ({ match }) => {
+    const lang = match.context.lang;
+    const m = copy[lang].seo.blog;
+    return {
+      ...pageHead("/blog", lang, m.title, m.desc),
+      scripts: [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          name: "Cooverly blog",
+          url: abs(lang, "/blog"),
+          inLanguage: lang,
+          publisher: { "@type": "Organization", name: "Cooverly", url: BASE },
+          blogPost: getPosts(lang).map((p) => ({
+            "@type": "BlogPosting", headline: p.title, url: abs(lang, `/blog/${p.slug}`), datePublished: p.date,
+            author: { "@type": "Person", name: AUTHOR },
+          })),
+        }),
+      }],
+    };
+  },
   component: BlogIndex,
 });
 

@@ -1,4 +1,5 @@
-import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { Outlet, Link, createRootRoute, HeadContent, Scripts, useRouterState } from "@tanstack/react-router";
+import { langOf } from "@/lib/locale";
 
 import appCss from "../styles.css?url";
 import { LINKEDIN_URL } from "@/i18n/site";
@@ -28,6 +29,8 @@ function NotFoundComponent() {
 }
 
 export const Route = createRootRoute({
+  // Every page reads its language from here for titles, descriptions and alternates.
+  beforeLoad: ({ location }) => ({ lang: langOf(location.publicHref) }),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -37,9 +40,6 @@ export const Route = createRootRoute({
       { name: "robots", content: "index,follow,max-image-preview:large,max-snippet:-1" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Cooverly" },
-      { property: "og:locale", content: "en_US" },
-      { property: "og:locale:alternate", content: "es_ES" },
-      { property: "og:locale:alternate", content: "it_IT" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@cooverly" },
     ],
@@ -86,8 +86,9 @@ export const Route = createRootRoute({
 });
 
 function RootShell({ children }: { children: React.ReactNode }) {
+  const lang = useRouterState({ select: (s) => langOf(s.location.publicHref) });
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <HeadContent />
       </head>

@@ -6,10 +6,10 @@ import { useLang } from "@/i18n/LanguageContext";
 import { CONTACT, WHATSAPP_HREF } from "@/i18n/site";
 import { lightAccents } from "@/components/cooverly/accents";
 import { pageHead } from "@/lib/seo";
+import { copy } from "@/i18n/site";
 
 export const Route = createFileRoute("/contact")({
-  head: () => pageHead("/contact", "Tell us about your project — Cooverly",
-    "Share a short overview of the new business, product or spin-off you would like to build with Cooverly."),
+  head: ({ match }) => { const m = copy[match.context.lang].contact; return pageHead("/contact", match.context.lang, m.metaTitle, m.metaDesc); },
   component: ContactPage,
 });
 

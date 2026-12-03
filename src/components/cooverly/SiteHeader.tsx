@@ -13,12 +13,12 @@ export function SiteHeader() {
   const links = (
     onClick?: () => void,
   ) => [
-    <a key="w" href="/#capabilities" onClick={onClick} className="nav-link">{t.nav.what}</a>,
+    <Link key="w" to="/" hash="capabilities" onClick={onClick} className="nav-link">{t.nav.what}</Link>,
     <Link key="h" to="/approach" onClick={onClick} className="nav-link" activeProps={{ "aria-current": "page" }}>{t.nav.how}</Link>,
     <Link key="m" to="/method" onClick={onClick} className="nav-link" activeProps={{ "aria-current": "page" }}>{t.nav.methodNav}</Link>,
     <Link key="a" to="/about" onClick={onClick} className="nav-link" activeProps={{ "aria-current": "page" }}>{t.nav.about}</Link>,
     <Link key="b" to="/blog" onClick={onClick} className="nav-link" activeProps={{ "aria-current": "page" }}>{t.nav.blog}</Link>,
-    <a key="q" href="/#quiz" onClick={onClick} className="nav-link">{t.nav.quiz}</a>,
+    <Link key="q" to="/" hash="quiz" onClick={onClick} className="nav-link">{t.nav.quiz}</Link>,
   ];
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">

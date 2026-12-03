@@ -8,21 +8,20 @@ import { BlogCta, BlogMissing, Checklist, fmtDate } from "@/components/cooverly/
 import { useLang } from "@/i18n/LanguageContext";
 import { LINKEDIN_URL } from "@/i18n/site";
 import { AUTHOR, blogUi, getPost, getPosts } from "@/i18n/blog";
-import { pageHead } from "@/lib/seo";
-
-const BASE = "https://cooverly.com";
+import { abs, BASE, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params }) => {
-    const post = getPost("en", params.slug);
+  loader: ({ params, context }) => {
+    const post = getPost(context.lang, params.slug);
     if (!post) throw notFound();
-    return { slug: post.slug, title: post.title, desc: post.desc, date: post.date };
+    return { slug: post.slug, title: post.title, desc: post.desc, date: post.date, lang: context.lang };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Article not found — Cooverly" }, { name: "robots", content: "noindex" }] };
-    const url = `${BASE}/blog/${loaderData.slug}`;
+    const lang = loaderData.lang;
+    const url = abs(lang, `/blog/${loaderData.slug}`);
     return {
-      ...pageHead(`/blog/${loaderData.slug}`, `${loaderData.title} — Cooverly`, loaderData.desc, "article"),
+      ...pageHead(`/blog/${loaderData.slug}`, lang, `${loaderData.title} — Cooverly`, loaderData.desc, "article"),
       scripts: [
         {
           type: "application/ld+json",
@@ -33,7 +32,7 @@ export const Route = createFileRoute("/blog/$slug")({
             description: loaderData.desc,
             datePublished: loaderData.date,
             dateModified: loaderData.date,
-            inLanguage: "en",
+            inLanguage: lang,
             mainEntityOfPage: url,
             author: { "@type": "Person", name: AUTHOR, ...(LINKEDIN_URL ? { url: LINKEDIN_URL, sameAs: [LINKEDIN_URL] } : {}) },
             publisher: { "@type": "Organization", name: "Cooverly", url: BASE },
@@ -45,8 +44,8 @@ export const Route = createFileRoute("/blog/$slug")({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: BASE },
-              { "@type": "ListItem", position: 2, name: "Blog", item: `${BASE}/blog` },
+              { "@type": "ListItem", position: 1, name: "Home", item: abs(lang, "/") },
+              { "@type": "ListItem", position: 2, name: "Blog", item: abs(lang, "/blog") },
               { "@type": "ListItem", position: 3, name: loaderData.title, item: url },
             ],
           }),

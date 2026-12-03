@@ -5,10 +5,10 @@ import { PageShell, Eyebrow } from "@/components/cooverly/PageShell";
 import { lightAccents, pick } from "@/components/cooverly/accents";
 import { useLang } from "@/i18n/LanguageContext";
 import { pageHead } from "@/lib/seo";
+import { copy } from "@/i18n/site";
 
 export const Route = createFileRoute("/about")({
-  head: () => pageHead("/about", "About Cooverly — Venture Development Partner",
-    "Cooverly brings business planning, product development and go-to-market work into one coordinated process for new businesses."),
+  head: ({ match }) => { const m = copy[match.context.lang].about; return pageHead("/about", match.context.lang, m.metaTitle, m.metaDesc); },
   component: AboutPage,
 });
 

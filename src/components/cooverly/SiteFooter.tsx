@@ -18,7 +18,7 @@ export function SiteFooter() {
         <div className="md:col-span-2">
           <h2 className="text-[13px] font-semibold uppercase tracking-[0.16em] text-navy-muted">{t.footer.pages}</h2>
           <ul className="mt-4 space-y-2 text-[15px]">
-            <li><a href="/#capabilities" className="hover:text-sky hover:underline">{t.nav.what}</a></li>
+            <li><Link to="/" hash="capabilities" className="hover:text-sky hover:underline">{t.nav.what}</Link></li>
             <li><Link to="/approach" className="hover:text-sky hover:underline">{t.nav.how}</Link></li>
             <li><Link to="/about" className="hover:text-sky hover:underline">{t.nav.about}</Link></li>
             <li><Link to="/method" className="hover:text-sky hover:underline">{t.nav.methodNav}</Link></li>

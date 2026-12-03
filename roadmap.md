@@ -17,8 +17,8 @@
 - Logo character named Jerry in the guide label, introduction and accessible controls in EN, IT and ES.
 - Jerry made interactive: eyes and body follow the pointer or touch, he can be dragged and springs back, throws sparks when tapped or at the end of a page, perks up over links; peeking Jerry ducks when tapped; a mint light follows the pointer and taps leave a ring; cookie notice no longer blocks Jerry.
 - Blog: five guides in EN/IT/ES chosen from keyword research (venture builder, validate a business idea, customer discovery, MVP development, corporate venture building), interactive checklist per article, WhatsApp + LinkedIn (Lorenzo Tettine) ending; blog in menu, footer, home, sitemap, llms.txt and structured data.
+- Home made lighter (films load on demand), shorter copy, more scroll effects, cookie consent reset; Jerry recommends a next step per section, points at headings, plays when idle or dropped; all pages checked from 320 to 1920 wide.
+- Italian and Spanish have their own addresses (/it, /es) with translated titles, hreflang and sitemap entries; language switch is a real link.
 
 ## Open
 - None.
-
-- [ ] Italian and Spanish pages at /it and /es (own URLs, hreflang, sitemap) so Google can index them

@@ -67,6 +67,7 @@ const en = {
     disclaimer: "This check is a starting point, not a commitment and not a promise about results.",
   },
   descriptor: "Venture Development Partner",
+  seo: {"home": {"title": "Cooverly — Venture Building for New Businesses & Spin-offs", "desc": "Venture development partner for founders and companies in Dubai, Switzerland, the US and Europe: we validate, build and launch new businesses and spin-offs."}, "method": {"title": "Our method: market research, validation & MVP — Cooverly", "desc": "Cooverly's seven-step venture method: discovery, market research, customer validation, business model, MVP design, MVP build and pilot launch, then measure and scale."}, "blog": {"title": "Blog: venture building, validation & MVP guides — Cooverly", "desc": "Practical guides from Cooverly on venture building, how to validate a business idea, customer discovery, MVP development and corporate spin-offs."}},
   hero: {
     eyebrow: "New businesses & corporate spin-offs",
     h1a: "Your next business.",
@@ -418,7 +419,7 @@ const en = {
     cta: "Tell us about your project",
   },
   approach: {
-    metaTitle: "How we work — Cooverly",
+    metaTitle: "How we work: validate, build, launch — Cooverly",
     metaDesc: "Cooverly's approach: three phases, clear decisions, separated budgets and defined responsibilities for new businesses and spin-offs.",
     eyebrow: "Approach",
     title: "How we work with you",
@@ -588,6 +589,7 @@ const it: SiteCopy = {
     disclaimer: "Questa verifica è un punto di partenza, non un impegno e non una promessa di risultati.",
   },
   descriptor: "Venture Development Partner",
+  seo: {"home": {"title": "Cooverly — Venture building per nuove imprese e spin-off aziendali", "desc": "Partner di sviluppo per imprenditori e aziende: validiamo, costruiamo e lanciamo nuove attività, prodotti digitali e spin-off aziendali, lavorando da remoto."}, "method": {"title": "Il nostro metodo: ricerca di mercato, validazione e MVP — Cooverly", "desc": "Sette passaggi in tre fasi: dalla ricerca di mercato alla validazione con i clienti, dal modello di business all’MVP, fino al lancio pilota e alla crescita."}, "blog": {"title": "Blog: guide su venture building, validazione e MVP — Cooverly", "desc": "Guide pratiche di Cooverly su venture building, come validare un’idea di business, customer discovery, sviluppo di un MVP e spin-off aziendali."}},
   hero: {
     eyebrow: "Nuovi business e spin-off aziendali",
     h1a: "Diamo forma al tuo",
@@ -1107,6 +1109,7 @@ const es: SiteCopy = {
     disclaimer: "Este chequeo es un punto de partida, no un compromiso y no una promesa de resultados.",
   },
   descriptor: "Venture Development Partner",
+  seo: {"home": {"title": "Cooverly — Venture building para nuevos negocios y spin-offs", "desc": "Socio de desarrollo para emprendedores y empresas: validamos, construimos y lanzamos nuevos negocios, productos digitales y spin-offs, trabajando en remoto."}, "method": {"title": "Nuestro método: investigación de mercado, validación y MVP — Cooverly", "desc": "Siete pasos en tres fases: de la investigación de mercado a la validación con clientes, del modelo de negocio al MVP, hasta el lanzamiento piloto y el crecimiento."}, "blog": {"title": "Blog: guías de venture building, validación y MVP — Cooverly", "desc": "Guías prácticas de Cooverly sobre venture building, cómo validar una idea de negocio, customer discovery, desarrollo de MVP y spin-offs corporativos."}},
   hero: {
     eyebrow: "Nuevos negocios y spin-offs corporativos",
     h1a: "Damos forma a tu",
