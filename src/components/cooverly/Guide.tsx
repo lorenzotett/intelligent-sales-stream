@@ -102,7 +102,10 @@ export function Guide() {
   // Jerry rides down the edge of the page with the reader: top of the page, top of the screen.
   const room = useMotionValue(0);
   const travel = useSpring(room, { stiffness: 90, damping: 18 });
-  const descend = useTransform<number, number>([ring, travel], ([p = 0, d = 0]) => -(1 - Math.min(1, Math.max(0, p))) * d);
+  // While the cookie banner is open his corner sits above it.
+  const lift = useMotionValue(0);
+  const raised = useSpring(lift, { stiffness: 120, damping: 20 });
+  const descend = useTransform<number, number>([ring, travel, raised], ([p = 0, d = 0, up = 0]) => -up - (1 - Math.min(1, Math.max(0, p))) * Math.max(0, d - up));
   // While the page is moving he tucks towards the edge, out of the way of the text.
   const speed = useTransform(velocity, (v) => Math.min(1, Math.abs(v) / 1400));
   const tuckX = useTransform(speed, [0, 1], [0, 26]);
@@ -193,13 +196,14 @@ export function Guide() {
       const long = document.documentElement.scrollHeight > window.innerHeight * 1.6;
       const bottom = parseFloat(getComputedStyle(el).bottom) || 12;
       room.set(reduce || !long ? 0 : Math.max(0, window.innerHeight - HEADER_GAP - el.offsetHeight - bottom));
+      // The banner is a full-width sheet on phones, a shorter one on tablets and a corner card on wide screens.
+      const banner = window.matchMedia("(min-width: 1280px)").matches ? 0 : window.matchMedia("(min-width: 640px)").matches ? 108 : 180;
+      lift.set(lifted ? banner : 0);
     };
     measure();
-    // The corner offset animates when the cookie banner goes; measure again once it has settled.
-    const late = window.setTimeout(measure, 650);
     window.addEventListener("resize", measure);
-    return () => { window.clearTimeout(late); window.removeEventListener("resize", measure); };
-  }, [pathname, lifted, reduce, room]);
+    return () => window.removeEventListener("resize", measure);
+  }, [pathname, lifted, reduce, room, lift]);
 
   // Observe sections once, then measure only the active heading while scrolling.
   useEffect(() => {
@@ -354,7 +358,7 @@ export function Guide() {
     )}
     <div
       ref={root}
-      className={`pointer-events-none fixed right-3 z-30 transition-[bottom] duration-500 sm:right-5 ${lifted ? "bottom-48 sm:bottom-32 xl:bottom-5" : "bottom-3 sm:bottom-5"}`}
+      className={`pointer-events-none fixed right-3 z-30 bottom-3 sm:right-5 sm:bottom-5`}
     >
      <motion.div className="relative" style={{ y: descend }}>
       <AnimatePresence mode="wait">

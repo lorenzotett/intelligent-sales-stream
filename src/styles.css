@@ -245,15 +245,21 @@ button:active, a:active { transform: scale(.98); }
 .motion-paused, .motion-paused * { animation-play-state: paused !important; }
 .dot-field { background-image: radial-gradient(color-mix(in oklab, var(--foreground) 16%, transparent) 1px, transparent 1.5px); background-size: 22px 22px; }
 
-/* Cards lean in and out of the page as they scroll past. The browser drives it
-   from the scroll position itself, so it costs no script work per frame. */
-@keyframes scrollDepth {
-  0% { opacity: .55; transform: perspective(900px) translate3d(0, 34px, 0) rotateX(13deg) scale(.94); }
-  24%, 76% { opacity: 1; transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) scale(1); }
-  100% { opacity: .6; transform: perspective(900px) translate3d(0, -22px, 0) rotateX(-11deg) scale(.95); }
-}
+/* Cards lean in as they enter the screen and lean away as they leave. The
+   browser drives both from the scroll position, so no script runs per frame;
+   fixed distances keep tall cards readable as soon as they are on screen. */
+@keyframes depthIn { from { opacity: .5; transform: perspective(900px) translate3d(0, 36px, 0) rotateX(14deg) scale(.94); } to { opacity: 1; transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) scale(1); } }
+@keyframes depthOut { from { opacity: 1; transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) scale(1); } to { opacity: .55; transform: perspective(900px) translate3d(0, -20px, 0) rotateX(-12deg) scale(.95); } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .scroll-depth { animation: scrollDepth linear both; animation-timeline: view(); }
+    .scroll-depth {
+      animation: depthIn linear both, depthOut linear forwards;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 220px, exit calc(100% - 180px) exit 100%;
+    }
   }
 }
+/* First-screen entrance without script: the text is in the page from the start. */
+@keyframes riseIn { from { opacity: 0; transform: perspective(900px) translate3d(0, 30px, 0) rotateX(9deg); } to { opacity: 1; transform: none; } }
+.rise-in { animation: riseIn .7s cubic-bezier(.22, 1, .36, 1) both; }
+.rise-late { animation-delay: .14s; }

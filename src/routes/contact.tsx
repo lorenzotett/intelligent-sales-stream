@@ -24,7 +24,7 @@ function ContactPage() {
   return (
     <PageShell>
       <section className="container-site grid gap-10 py-14 sm:py-20 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+        <div className="rise-in lg:col-span-5">
           <Eyebrow>{c.eyebrow}</Eyebrow>
           <h1 className="h1-fluid mt-5 font-extrabold">{c.title}</h1>
           <p className="mt-6 max-w-[56ch] text-lg text-muted-foreground">{c.sub}</p>
@@ -45,7 +45,7 @@ function ContactPage() {
           </ul>
           <p className="mt-6 text-[15px] text-muted-foreground">{c.intl}</p>
         </div>
-        <div className="lg:col-span-7"><ProjectForm /></div>
+        <div className="rise-in rise-late lg:col-span-7"><ProjectForm /></div>
       </section>
     </PageShell>
   );
