@@ -3,6 +3,11 @@ import type { Lang } from "@/i18n/site";
 /** English lives at the root; Italian and Spanish under their own prefix. */
 export const LANGS = ["en", "it", "es"] as const satisfies readonly Lang[];
 
+/** Italian is a secondary menu choice, not a direct header choice. */
+export function navigationLanguages(expanded = false): readonly Lang[] {
+  return expanded ? ["en", "es", "it"] : ["en", "es"];
+}
+
 const PREFIX = /^\/(it|es)(?=\/|$|\?|#)/;
 
 /** Language of a public address such as "/it/method". */

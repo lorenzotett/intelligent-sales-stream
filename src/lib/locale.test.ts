@@ -1,7 +1,13 @@
 import { describe, expect, test } from "vitest";
-import { langOf, localePath, stripLang } from "@/lib/locale";
+import { langOf, localePath, navigationLanguages, stripLang } from "@/lib/locale";
 
 describe("language addresses", () => {
+  test("only English and Spanish are direct header choices", () => {
+    expect(navigationLanguages()).toEqual(["en", "es"]);
+  });
+  test("Italian remains available inside the opened menu", () => {
+    expect(navigationLanguages(true)).toEqual(["en", "es", "it"]);
+  });
   test("English is the default at the root", () => {
     expect(langOf("/")).toBe("en");
     expect(langOf("/method")).toBe("en");
