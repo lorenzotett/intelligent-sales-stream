@@ -23,7 +23,7 @@ export function Reveal({
   if (reduce) return <div className={className}>{children}</div>;
 
   const side = from === "left" ? -1 : from === "right" ? 1 : 0;
-  const hidden = `perspective(1000px) translate3d(${24 * side}px, ${26 * depth}px, 0) rotateX(${7 * depth}deg) rotateY(${-9 * side}deg) scale(.985)`;
+  const hidden = `perspective(1000px) translate3d(${44 * side}px, ${52 * depth}px, 0) rotateX(${16 * depth}deg) rotateY(${-14 * side}deg) scale(.93)`;
   return (
     <div
       ref={ref}
@@ -32,7 +32,7 @@ export function Reveal({
         opacity: seen ? 1 : 0,
         transform: seen ? "none" : hidden,
         transitionProperty: "transform, opacity",
-        transitionDuration: "320ms, 240ms",
+        transitionDuration: "700ms, 450ms",
         transitionTimingFunction: "cubic-bezier(.22,1,.36,1), ease-out",
         transitionDelay: `${delay}s, ${delay}s`,
       }}

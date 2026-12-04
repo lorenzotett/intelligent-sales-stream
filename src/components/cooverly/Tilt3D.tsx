@@ -2,7 +2,8 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import type { ReactNode, PointerEvent } from "react";
 import { useLiteMotion } from "@/hooks/use-lite-motion";
 
-export function Tilt3D({ children, className, max = 10 }: { children: ReactNode; className?: string; max?: number }) {
+/** `depth` lets the card lean in and out of the page as it scrolls past (CSS scroll timeline). */
+export function Tilt3D({ children, className, max = 10, depth = true }: { children: ReactNode; className?: string; max?: number; depth?: boolean }) {
   const lite = useLiteMotion();
   const x = useMotionValue(0.5);
   const y = useMotionValue(0.5);
@@ -18,7 +19,7 @@ export function Tilt3D({ children, className, max = 10 }: { children: ReactNode;
   };
   const leave = () => { x.set(0.5); y.set(0.5); };
   return (
-    <div className={className} style={{ perspective: 1100 }} onPointerMove={move} onPointerLeave={leave}>
+    <div className={`${depth ? "scroll-depth " : ""}${className ?? ""}`} style={{ perspective: 1100 }} onPointerMove={move} onPointerLeave={leave}>
       <motion.div className="relative h-full" style={{ rotateX: rx, rotateY: ry }}>
         {children}
       </motion.div>

@@ -244,3 +244,16 @@ button:active, a:active { transform: scale(.98); }
 .pointer-light { background: radial-gradient(circle at center, color-mix(in oklab, var(--sky) 20%, transparent), transparent 68%); will-change: transform; }
 .motion-paused, .motion-paused * { animation-play-state: paused !important; }
 .dot-field { background-image: radial-gradient(color-mix(in oklab, var(--foreground) 16%, transparent) 1px, transparent 1.5px); background-size: 22px 22px; }
+
+/* Cards lean in and out of the page as they scroll past. The browser drives it
+   from the scroll position itself, so it costs no script work per frame. */
+@keyframes scrollDepth {
+  0% { opacity: .55; transform: perspective(900px) translate3d(0, 34px, 0) rotateX(13deg) scale(.94); }
+  24%, 76% { opacity: 1; transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) scale(1); }
+  100% { opacity: .6; transform: perspective(900px) translate3d(0, -22px, 0) rotateX(-11deg) scale(.95); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-depth { animation: scrollDepth linear both; animation-timeline: view(); }
+  }
+}

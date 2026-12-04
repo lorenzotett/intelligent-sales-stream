@@ -65,7 +65,7 @@ function Index() {
               transformPerspective: 1200,
             }}
           >
-            <Tilt3D className="float3d" max={12}><div className="relative"><MascotPeek className="absolute bottom-full right-6" /><HeroMap /></div></Tilt3D>
+            <Tilt3D className="float3d" max={12} depth={false}><div className="relative"><MascotPeek className="absolute bottom-full right-6" /><HeroMap /></div></Tilt3D>
           </motion.div>
         </div>
         <div className="mt-14 border-t border-border pt-6 sm:mt-20">

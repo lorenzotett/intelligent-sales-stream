@@ -6,7 +6,6 @@ import { ArrowRight, X } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
 import { WHATSAPP_HREF, type SiteCopy } from "@/i18n/site";
 import { Mascot, type MascotPose } from "./Mascot";
-import { useLiteMotion } from "@/hooks/use-lite-motion";
 
 type TipKey = keyof SiteCopy["guide"]["tips"];
 type LinkKey = keyof SiteCopy["guide"]["links"];
@@ -18,6 +17,8 @@ const NEXT: Partial<Record<TipKey, LinkKey>> = {
   contact: "whatsapp", blog: "whatsapp",
 };
 const IDLE_MS = 9000;
+/** Space kept free under the top of the screen for the site header. */
+const HEADER_GAP = 80;
 
 const ROUTE_TIP: Record<string, TipKey> = {
   "/": "hero",
@@ -64,8 +65,7 @@ export function Guide() {
   const { t } = useLang();
   const g = t.guide;
   const reduce = useReducedMotion();
-  const lite = useLiteMotion();
-  const calm = reduce || lite;
+  const calm = !!reduce;
   const { pathname } = useLocation();
   const fallback = ROUTE_TIP[pathname] ?? "hero";
   const [tip, setTip] = useState<TipKey>(fallback);
@@ -78,6 +78,7 @@ export function Guide() {
   const [burst, setBurst] = useState(0);
   const [quip, setQuip] = useState<string | null>(null);
   const [pointing, setPointing] = useState(false);
+  const [high, setHigh] = useState(false);
   const quips = useRef(0);
   const activeAt = useRef(0);
   const arrowX = useSpring(0, { stiffness: 170, damping: 20 });
@@ -98,6 +99,20 @@ export function Guide() {
   const rotateZ = useTransform(velocity, [-2500, 0, 2500], [-10, 0, 10]);
   const lean = useTransform(velocity, [-2500, 0, 2500], [-10, 0, 10]);
   const ring = useSpring(scrollYProgress, { stiffness: 140, damping: 26 });
+  // Jerry rides down the edge of the page with the reader: top of the page, top of the screen.
+  const room = useMotionValue(0);
+  const travel = useSpring(room, { stiffness: 90, damping: 18 });
+  const descend = useTransform<number, number>([ring, travel], ([p = 0, d = 0]) => -(1 - Math.min(1, Math.max(0, p))) * d);
+  // While the page is moving he tucks towards the edge, out of the way of the text.
+  const speed = useTransform(velocity, (v) => Math.min(1, Math.abs(v) / 1400));
+  const tuckX = useTransform(speed, [0, 1], [0, 26]);
+  const tuckScale = useTransform(speed, [0, 1], [1, 0.8]);
+  const place = () => {
+    const next = room.get() > 160 && ring.get() < 0.5;
+    setHigh((was) => (was === next ? was : next));
+  };
+  useMotionValueEvent(ring, "change", place);
+  useMotionValueEvent(room, "change", place);
 
   const celebrate = () => {
     if (reduce) return;
@@ -169,6 +184,22 @@ export function Guide() {
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
+
+  // How far Jerry can travel: from under the header down to his corner.
+  useEffect(() => {
+    const measure = () => {
+      const el = root.current;
+      if (!el) return;
+      const long = document.documentElement.scrollHeight > window.innerHeight * 1.6;
+      const bottom = parseFloat(getComputedStyle(el).bottom) || 12;
+      room.set(reduce || !long ? 0 : Math.max(0, window.innerHeight - HEADER_GAP - el.offsetHeight - bottom));
+    };
+    measure();
+    // The corner offset animates when the cookie banner goes; measure again once it has settled.
+    const late = window.setTimeout(measure, 650);
+    window.addEventListener("resize", measure);
+    return () => { window.clearTimeout(late); window.removeEventListener("resize", measure); };
+  }, [pathname, lifted, reduce, room]);
 
   // Observe sections once, then measure only the active heading while scrolling.
   useEffect(() => {
@@ -242,9 +273,12 @@ export function Guide() {
   // A new section brings a new tip, which steps back after a few seconds.
   useEffect(() => {
     if (muted) return;
+    const wide = window.matchMedia("(min-width: 640px)").matches;
+    // On a phone the greeting would sit on the headline: Jerry just waves there.
+    if (!wide && tip === "hero" && !quip) { setBubble(false); return; }
     const show = window.setTimeout(() => setBubble(true), 500);
     // On a phone the tip sits over the text, so it steps back sooner.
-    const ms = window.matchMedia("(min-width: 640px)").matches ? SHOW_MS : SHOW_MS_PHONE;
+    const ms = wide ? SHOW_MS : SHOW_MS_PHONE;
     const hide = window.setTimeout(() => setBubble(false), 500 + ms);
     return () => { window.clearTimeout(show); window.clearTimeout(hide); };
   }, [tip, muted, quip]);
@@ -320,15 +354,16 @@ export function Guide() {
     )}
     <div
       ref={root}
-      className={`pointer-events-none fixed right-3 z-30 flex flex-col items-end gap-2 transition-[bottom] duration-500 sm:right-5 ${lifted ? "bottom-48 sm:bottom-32 xl:bottom-5" : "bottom-3 sm:bottom-5"}`}
+      className={`pointer-events-none fixed right-3 z-30 transition-[bottom] duration-500 sm:right-5 ${lifted ? "bottom-48 sm:bottom-32 xl:bottom-5" : "bottom-3 sm:bottom-5"}`}
     >
+     <motion.div className="relative" style={{ y: descend }}>
       <AnimatePresence mode="wait">
         {menu ? (
           <motion.div
             key="menu" id="guide-menu" role="dialog" aria-label={g.label}
             initial={{ opacity: 0, y: calm ? 0 : 12, scale: calm ? 1 : 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: calm ? 0 : 8, scale: calm ? 1 : 0.96 }}
             transition={calm ? { duration: 0.15 } : { type: "spring", stiffness: 260, damping: 22 }}
-            className="pointer-events-auto w-[min(19rem,calc(100vw-1.5rem))] origin-bottom-right rounded-2xl border border-border bg-card p-3 shadow-[var(--shadow-lift)]"
+            className={`pointer-events-auto absolute right-0 w-[min(19rem,calc(100vw-1.5rem))] rounded-2xl border border-border bg-card p-3 shadow-[var(--shadow-lift)] ${high ? "top-full mt-2 origin-top-right" : "bottom-full mb-2 origin-bottom-right"}`}
           >
             <div className="flex items-center justify-between gap-2 px-2 pb-2">
               <p className="font-display text-base font-bold">{g.menu}</p>
@@ -348,7 +383,7 @@ export function Guide() {
             initial={{ opacity: 0, y: calm ? 0 : 10, scale: calm ? 1 : 0.9, rotateX: calm ? 0 : -35 }} animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }} exit={{ opacity: 0, scale: calm ? 1 : 0.94 }}
             transition={calm ? { duration: 0.16 } : { type: "spring", stiffness: 240, damping: 20 }}
             style={{ transformPerspective: 600 }}
-            className="pointer-events-auto relative mr-2 w-[min(17rem,calc(100vw-2rem))] origin-bottom-right rounded-2xl rounded-br-md border border-border bg-card py-3 pl-4 pr-9 shadow-[var(--shadow-lift)]"
+            className={`pointer-events-auto absolute right-2 w-[min(17rem,calc(100vw-2rem))] rounded-2xl border border-border bg-card py-3 pl-4 pr-9 shadow-[var(--shadow-lift)] ${high ? "top-full mt-2 origin-top-right rounded-tr-md" : "bottom-full mb-2 origin-bottom-right rounded-br-md"}`}
           >
             <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-sky-deep">{g.label}</p>
             <p className="mt-1 text-[15px] leading-snug">{text}</p>
@@ -361,6 +396,7 @@ export function Guide() {
         ) : null}
       </AnimatePresence>
 
+      <motion.div style={calm ? undefined : { x: tuckX, scale: tuckScale }} className="origin-right">
       <motion.div
         style={{ perspective: 500 }}
         className="pointer-events-auto relative touch-none"
@@ -398,6 +434,8 @@ export function Guide() {
           </motion.span>
         </motion.button>
       </motion.div>
+      </motion.div>
+     </motion.div>
     </div>
     </>
   );

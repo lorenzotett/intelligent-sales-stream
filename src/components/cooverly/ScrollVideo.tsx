@@ -77,7 +77,7 @@ function DesktopFilm({ src, dark = false, kicker, title }: FilmProps) {
   }, []);
 
   return (
-    <div ref={ref} data-guide="film" className={`relative h-[95vh] min-h-[480px] ${dark ? "bg-navy" : "bg-background"}`}>
+    <div ref={ref} data-guide="film" className={`relative h-[78vh] min-h-[420px] sm:h-[95vh] sm:min-h-[480px] ${dark ? "bg-navy" : "bg-background"}`}>
       <div className="sticky top-0 h-full overflow-hidden">
         <motion.video
           ref={vid} src={src} poster={src.replace(/\.mp4$/, ".webp")} aria-hidden muted loop playsInline preload="none"
@@ -88,7 +88,7 @@ function DesktopFilm({ src, dark = false, kicker, title }: FilmProps) {
         <motion.div style={{ opacity: shade }} className="absolute inset-0 bg-navy" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent" />
         {title && (
-          <motion.div style={{ y: textY, opacity: textO }} className="container-site absolute inset-x-0 bottom-0 pb-20">
+          <motion.div style={{ y: textY, opacity: textO }} className="container-site absolute inset-x-0 bottom-0 pb-12 sm:pb-20">
             <FilmCopy kicker={kicker} title={title} animated />
           </motion.div>
         )}
