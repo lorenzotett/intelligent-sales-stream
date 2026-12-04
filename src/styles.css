@@ -263,3 +263,28 @@ button:active, a:active { transform: scale(.98); }
 @keyframes riseIn { from { opacity: 0; transform: perspective(900px) translate3d(0, 30px, 0) rotateX(9deg); } to { opacity: 1; transform: none; } }
 .rise-in { animation: riseIn .7s cubic-bezier(.22, 1, .36, 1) both; }
 .rise-late { animation-delay: .14s; }
+
+/* Scroll ribbons: no video, timers, frame callbacks or animated SVG geometry. */
+.scroll-ribbon { view-timeline-name: --ribbon; view-timeline-axis: block; }
+.ribbon-art { opacity: .65; }
+.ribbon-front { transform: translate3d(0, 70px, 0) rotate(-8deg); }
+.ribbon-back { transform: translate3d(0, -30px, 0); }
+@keyframes ribbonFront {
+  from { transform: translate3d(-6%, 80px, 0) rotate(-10deg); }
+  to { transform: translate3d(6%, -80px, 0) rotate(8deg); }
+}
+@keyframes ribbonBack {
+  from { transform: translate3d(4%, -45px, 0); }
+  to { transform: translate3d(-4%, 45px, 0); }
+}
+@keyframes ribbonCopy {
+  from { transform: translate3d(0, 24px, 0); opacity: .65; }
+  to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ribbon-front { animation: ribbonFront linear both; animation-timeline: --ribbon; animation-range: entry 0% exit 100%; }
+    .ribbon-back { animation: ribbonBack linear both; animation-timeline: --ribbon; animation-range: entry 0% exit 100%; }
+    .ribbon-copy { animation: ribbonCopy linear both; animation-timeline: --ribbon; animation-range: entry 0% entry 100%; }
+  }
+}

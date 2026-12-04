@@ -11,3 +11,4 @@
 - Page titles/descriptions come from site.ts (`seo.*` or `<page>.metaTitle`) via `pageHead(path, match.context.lang, …)`, which also emits canonical + hreflang — every language gets its own head.
 - Scroll effects run on phones too; only `prefers-reduced-motion` gets the static path (hooks/use-lite-motion.ts). Keep every scroll-linked effect transform/opacity only, with no layout reads or SVG transforms per frame — that is what made phones stutter.
 - Jerry (Guide.tsx) travels down the screen edge with scroll progress and his bubble/menu flip below him while he is in the upper half — new popups must honour `high`.
+- Home interludes use ScrollRibbon static vectors with native CSS scroll timelines, not videos, to avoid decoder load and per-frame JavaScript.
